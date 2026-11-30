@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Атлас визионеров: девелопмент, квартал «Микрокосм» и агентизация домоустройства (2026–2050)</title>
+  <meta name="description" content="Интерактивный атлас П34: 22 визионера, 3 образа девелопмента 2035–2050, модель управления кварталом «Микрокосм» с мировыми эталонами и экономика агентизации домоустройства.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Атлас визионеров: девелопмент, квартал «Микрокосм» и агентизация домоустройства">
+  <meta property="og:description" content="22 визионера, 3 образа будущего девелопмента 2035–2050, эталоны управления кварталом (Kashiwa-no-ha, Punggol, NYC BIDs) и симулятор экономики стыков.">
+  <meta property="og:url" content="https://space-ludens.github.io/p34-atlas/">
+  <link rel="canonical" href="https://space-ludens.github.io/p34-atlas/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E63'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='700' font-size='26'%3E%D0%9F34%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --bg-alt: #ECE8DE;
+      --card: #FFFFFF;
+      --ink: #181A1F;
+      --muted: #525866;
+      --border: #D9D3C7;
+      --primary: #1B5E63;
+      --primary-fg: #FFFFFF;
+      --primary-soft: #E5F1F1;
+      --success: #22663E;
+      --success-soft: #E5F3EB;
+      --warning: #946506;
+      --warning-soft: #FAF1D8;
+      --error: #B84222;
+      --error-soft: #FAEAE5;
+      --plum: #5C407A;
+      --plum-soft: #F0EBF7;
+      --shadow: 0 2px 10px rgba(24, 26, 31, 0.05);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121417;
+        --bg-alt: #1A1E24;
+        --card: #1F242C;
+        --ink: #EEF0F4;
+        --muted: #A4AEBC;
+        --border: #313844;
+        --primary: #4BB5BC;
+        --primary-fg: #0B1719;
+        --primary-soft: rgba(75, 181, 188, 0.15);
+        --success: #5BC485;
+        --success-soft: rgba(91, 196, 133, 0.15);
+        --warning: #E5B44B;
+        --warning-soft: rgba(229, 180, 75, 0.16);
+        --error: #F0805E;
+        --error-soft: rgba(240, 128, 94, 0.16);
+        --plum: #B799DA;
+        --plum-soft: rgba(183, 153, 218, 0.16);
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #121417;
+      --bg-alt: #1A1E24;
+      --card: #1F242C;
+      --ink: #EEF0F4;
+      --muted: #A4AEBC;
+      --border: #313844;
+      --primary: #4BB5BC;
+      --primary-fg: #0B1719;
+      --primary-soft: rgba(75, 181, 188, 0.15);
+      --success: #5BC485;
+      --success-soft: rgba(91, 196, 133, 0.15);
+      --warning: #E5B44B;
+      --warning-soft: rgba(229, 180, 75, 0.16);
+      --error: #F0805E;
+      --error-soft: rgba(240, 128, 94, 0.16);
+      --plum: #B799DA;
+      --plum-soft: rgba(183, 153, 218, 0.16);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.56;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--primary); }
+    button { font-family: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 8px 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--ink); font-weight: 700; font-size: 14px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      background: var(--primary); color: var(--primary-fg);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 3px 7px; border-radius: 6px;
+    }
+    .nav {
+      display: flex; align-items: center; gap: 4px;
+      min-width: 0; flex: 1; overflow-x: auto; scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a {
+      text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500;
+      padding: 8px 10px; border-radius: 7px; white-space: nowrap; min-height: 36px;
+      display: inline-flex; align-items: center;
+    }
+    .nav a:hover { background: var(--card); color: var(--ink); }
+    .nav a.nav-hi { color: var(--primary); font-weight: 600; }
+    .theme-btn {
+      flex-shrink: 0; background: var(--card); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; min-height: 36px;
+    }
+
+    /* Container & Sections */
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 64px;
+    }
+    section:first-of-type { padding-top: 12px; }
+    section:last-of-type { border-bottom: none; }
+
+    .kicker {
+      font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--primary); font-weight: 700; margin-bottom: 6px;
+    }
+    .kicker.success { color: var(--success); }
+    h1, h2, h3 { font-family: var(--font-serif); line-height: 1.2; letter-spacing: -0.015em; }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.65rem); margin-bottom: 12px; }
+    h2 { font-size: clamp(1.4rem, 2.8vw, 1.95rem); margin-bottom: 8px; }
+    h3 { font-size: 1.18rem; margin-bottom: 6px; }
+    .lead { color: var(--muted); max-width: 780px; font-size: 15px; margin-bottom: 18px; }
+    .sub { color: var(--muted); font-size: 13px; }
+    .mono { font-family: var(--font-mono); }
+
+    /* Pills & Badges */
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    }
+    .pill.accent { color: var(--primary); border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); }
+
+    .badge {
+      display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 1px 6px; border-radius: 5px; vertical-align: middle; margin-left: 3px;
+    }
+    .b-V { background: var(--success-soft); color: var(--success); }
+    .b-E { background: var(--primary-soft); color: var(--primary); }
+    .b-S { background: var(--plum-soft); color: var(--plum); }
+    .b-M { background: var(--warning-soft); color: var(--warning); }
+    .b-H { background: var(--error-soft); color: var(--error); }
+
+    /* Grids & Cards */
+    .grid { display: grid; gap: 14px; }
+    .g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .g-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .g-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .g-layers { grid-template-columns: 5fr 7fr; align-items: start; }
+    @media (max-width: 960px) {
+      .g-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .g-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .g-layers { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .g-6, .g-4, .g-3, .g-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+    }
+    .card.t-primary { border-top: 4px solid var(--primary); }
+    .card.t-success { border-top: 4px solid var(--success); }
+    .card.t-warning { border-top: 4px solid var(--warning); }
+    .card.t-error { border-top: 4px solid var(--error); }
+    .card.t-plum { border-top: 4px solid var(--plum); }
+    .card.l-primary { border-left: 4px solid var(--primary); }
+    .card.l-success { border-left: 4px solid var(--success); }
+    .card.l-warning { border-left: 4px solid var(--warning); }
+    .card.l-error { border-left: 4px solid var(--error); }
+
+    .kpi-val { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 700; line-height: 1.15; }
+    .kpi-val.primary { color: var(--primary); }
+    .kpi-val.success { color: var(--success); }
+    .kpi-val.error { color: var(--error); }
+
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 12px; color: var(--muted); margin-top: 14px;
+    }
+
+    /* Controls: Filters, Tabs, Segmented */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .f-btn {
+      min-height: 40px; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      font-size: 13px; font-weight: 600; transition: all 0.15s;
+    }
+    .f-btn:hover { border-color: var(--primary); color: var(--ink); }
+    .f-btn.active { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+
+    .tablist {
+      display: flex; gap: 4px; border-bottom: 1px solid var(--border);
+      margin-bottom: 16px; overflow-x: auto;
+    }
+    .tab-btn {
+      min-height: 44px; padding: 10px 14px; background: transparent;
+      border: none; border-bottom: 2.5px solid transparent;
+      color: var(--muted); font-size: 13.5px; font-weight: 600; white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn[aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .seg-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .seg-pill {
+      display: inline-flex; padding: 4px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border); gap: 4px;
+    }
+    .seg-pill button {
+      min-height: 38px; padding: 6px 16px; border-radius: 999px; border: none;
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 600;
+    }
+    .seg-pill button[aria-pressed="true"] { background: var(--primary); color: var(--primary-fg); }
+
+    /* Cards Specific */
+    .v-card { display: flex; flex-direction: column; gap: 10px; }
+    .v-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .v-camp {
+      font-family: var(--font-mono); font-size: 11px; padding: 2px 7px;
+      border-radius: 6px; background: var(--bg); border: 1px solid var(--border);
+      color: var(--primary); white-space: nowrap;
+    }
+    .v-foot { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 13px; }
+
+    .layer-btn {
+      width: 100%; text-align: left; padding: 12px 14px; min-height: 54px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--card); display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 8px; transition: border-color 0.15s, background 0.15s;
+    }
+    .layer-btn:hover { border-color: var(--primary); }
+    .layer-btn[aria-pressed="true"] {
+      background: var(--primary); border-color: var(--primary); color: var(--primary-fg);
+    }
+    .layer-btn[aria-pressed="true"] .sub { color: rgba(255,255,255,0.85); }
+
+    .note-box {
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      background: var(--bg); border-left: 3px solid var(--primary); font-size: 13px;
+    }
+    .info-cell {
+      padding: 12px; border-radius: var(--radius-sm);
+      background: var(--bg); border: 1px solid var(--border); font-size: 13px;
+    }
+    .info-cell .lbl {
+      font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+      color: var(--muted); font-weight: 700; margin-bottom: 4px;
+    }
+
+    ul.list { padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+    ul.list li { margin-bottom: 6px; }
+    ul.list strong { color: var(--ink); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 13.5px; text-align: left; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      background: var(--bg); font-family: var(--font-mono); font-size: 11px;
+      text-transform: uppercase; color: var(--muted); font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Simulator */
+    input[type="range"] { width: 100%; accent-color: var(--primary); min-height: 36px; cursor: pointer; }
+    .slider-labels {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      font-size: 11.5px; color: var(--muted); margin-top: 4px;
+    }
+    .slider-labels span:nth-child(2) { text-align: center; }
+    .slider-labels span:nth-child(3) { text-align: right; }
+    .bar-track { height: 10px; background: var(--bg-alt); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+
+    /* Search & Sources */
+    .search-input {
+      width: 100%; min-height: 44px; padding: 10px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--card); color: var(--ink); font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .sources-grid { max-height: 420px; overflow-y: auto; padding-right: 4px; }
+
+    /* Scenario Buttons */
+    .sc-btn {
+      width: 100%; text-align: left; padding: 12px; min-height: 60px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--card);
+    }
+    .sc-btn:hover { border-color: var(--primary); }
+    .sc-btn[aria-pressed="true"] {
+      background: var(--primary); border-color: var(--primary); color: var(--primary-fg);
+    }
+    .sc-btn[aria-pressed="true"] .sub { color: rgba(255,255,255,0.85); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 16px 36px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mb-12 { margin-bottom: 12px; }
+    .row-item { padding: 10px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 140px 1fr; gap: 12px; font-size: 13.5px; }
+    .row-item:last-child { border-bottom: none; }
+    @media (max-width: 600px) { .row-item { grid-template-columns: 1fr; gap: 4px; } }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">П34</span>
+      <span>Атлас 2026–2050</span>
+    </a>
+    <nav class="nav" aria-label="Навигация по разделам">
+      <a href="#visionaries">22 визионера</a>
+      <a href="#development">Девелопмент</a>
+      <a href="#mikrokosm" class="nav-hi">Квартал «Микрокосм»</a>
+      <a href="#layers">Слои Брэнда</a>
+      <a href="#trends">Тренды</a>
+      <a href="#economics">Экономика</a>
+      <a href="#spaces">3 пространства</a>
+      <a href="#scenarios">Сценарии</a>
+      <a href="#sources">Источники</a>
+    </nav>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Переключить светлую и тёмную тему">◐ Тема</button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <section>
+    <div class="pills">
+      <span class="pill accent">4 корпуса NotebookLM · 331 позиция (уникальность не проверена)</span>
+      <span class="pill">П34 · Девелопмент · Квартал «Микрокосм» · Домоустройство</span>
+      <span class="pill">Горизонт 2026–2050</span>
+    </div>
+
+    <h1>Визионеры девелопмента, управление кварталом «Микрокосм» и агентизация домоустройства</h1>
+    <p class="lead">
+      Единый интерактивный атлас трёх уровней трансформации жилья и городской среды:
+      <strong>макро-девелопмент</strong> (расселение и модели 2035–2050),
+      <strong>управление эксплуатацией квартала «Микрокосм»</strong> (пленар М3 + мировые эталоны District-as-a-Service)
+      и <strong>агентизация домоустройства</strong> (от штучных SKU к модулю пространства и стандарту данных).
+    </p>
+
+    <div class="grid g-3 mb-12">
+      <article class="card t-primary">
+        <div class="kicker">Контур I · Девелопмент (2035–2050)</div>
+        <h3>От «оквадрачивания» к среде</h3>
+        <p class="sub">Старый уклад м² (ПФ 10,2 трлн ₽, эскроу 69% <span class="badge b-V">V</span>, 1315 территорий КРТ <span class="badge b-V">V</span>) упирается в ставку и бюджетную нагрузку. Три образа: КРТ/модуль (A), кооперативы/CLT (B), клиринг (C).</p>
+      </article>
+      <article class="card t-success">
+        <div class="kicker success">Контур II · Квартал «Микрокосм»</div>
+        <h3>Девелопер-оператор 15-минутного квартала</h3>
+        <p class="sub">Пленар М3 + корпус по эксплуатации кварталов: 3 слоя выручки <span class="badge b-H">H</span>, 7 контуров среды, эталоны Kashiwa-no-ha (−26% пика энергии <span class="badge b-S">S</span>), Punggol ODP (20 000+ сенсоров <span class="badge b-E">E</span>), NYC BIDs (расходы $216,37 млн <span class="badge b-V">V</span>).</p>
+      </article>
+      <article class="card t-error">
+        <div class="kicker" style="color:var(--error)">Контур III · Агентизация домоустройства</div>
+        <h3>От SKU к «Гаранту целого» и норме</h3>
+        <p class="sub">Внутри квартиры рынок продаёт разрозненные SKU; в РФ 65% делают ремонт сами <span class="badge b-V">V</span>. ИИ-агент ускоряет сделку, но без ответственности за стыки и КГТ (20–30% цены <span class="badge b-M">M</span>) лишь умножает хаос.</p>
+      </article>
+    </div>
+
+    <div class="grid g-6">
+      <div class="card">
+        <div class="kpi-val primary">10,2 трлн ₽</div>
+        <div class="sub mt-12">Портфель ПФ, эскроу 69% (ЦБ РФ, 01.01.2026) <span class="badge b-V">V</span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-val error">−54%</div>
+        <div class="sub mt-12">Сжатие ипотеки (13,96 → 6,48 млн ₽) при 6% → 18% <span class="badge b-V">V</span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-val success">20 000+</div>
+        <div class="sub mt-12">IoT-сенсоров Punggol ODP; цель по энергии −20…−30% <span class="badge b-E">E</span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-val">$216,37 млн</div>
+        <div class="sub mt-12">Совокупные расходы 76 NYC BIDs в FY25 <span class="badge b-V">V</span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-val primary">1,79 трлн ₽</div>
+        <div class="sub mt-12">Онлайн-рынок «мебель и дом» РФ (2025, +35%) <span class="badge b-S">S</span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-val error">65% vs 15,9%</div>
+        <div class="sub mt-12">Ремонт сами: РФ 65% <span class="badge b-V">V</span> vs США DIY 15,9% <span class="badge b-M">M</span></div>
+      </div>
+    </div>
+
+    <div class="legend" aria-label="Легенда статусов знания">
+      <strong style="color:var(--ink)">Статусы знания (канон П34):</strong>
+      <span><span class="badge b-V">V</span> открыт первоисточник / математика сверена</span>
+      <span><span class="badge b-E">E</span> открыта вторичная публикация</span>
+      <span><span class="badge b-S">S</span> вторичная сводка (первоисточник не открыт независимо)</span>
+      <span><span class="badge b-M">M</span> модельный расчёт / синтез модели</span>
+      <span><span class="badge b-H">H</span> гипотеза / конструкция</span>
+    </div>
+  </section>
+
+  <!-- SECTION 1: 22 VISIONARIES -->
+  <section id="visionaries">
+    <div class="kicker">01 · Единая карта визионеров</div>
+    <h2>22 визионера: девелопмент, эксплуатация квартала и агентизация дома</h2>
+    <p class="lead">Полный корпус мыслителей от макро-урбанистики и управления кварталом до архитектуры дома и ИИ-агентов. Фильтруйте по оптике.</p>
+
+    <div class="filter-bar" id="visionaryFilters" role="group" aria-label="Фильтр визионеров">
+      <button class="f-btn active" type="button" data-filter="all">Все визионеры (22)</button>
+      <button class="f-btn" type="button" data-filter="dev">Девелопмент и расселение (8)</button>
+      <button class="f-btn" type="button" data-filter="ops">Эксплуатация квартала (5)</button>
+      <button class="f-btn" type="button" data-filter="space">Архитектура дома (3)</button>
+      <button class="f-btn" type="button" data-filter="agent">Агент клиента (3)</button>
+      <button class="f-btn" type="button" data-filter="power">Платформы и физика (3)</button>
+    </div>
+
+    <div class="grid g-3" id="visionariesGrid"></div>
+  </section>
+
+  <!-- SECTION 2: DEVELOPMENT 2035–2050 -->
+  <section id="development">
+    <div class="kicker">02 · Контур I · Девелопмент и расселение</div>
+    <h2>Девелопмент 2035–2050: три образа будущего, модели и российская опора</h2>
+
+    <div class="tablist" role="tablist" aria-label="Вкладки раздела Девелопмент">
+      <button class="tab-btn dev-tab" role="tab" aria-selected="true" aria-controls="dt-images" data-dtab="dt-images" type="button">3 образа будущего (A / B / C)</button>
+      <button class="tab-btn dev-tab" role="tab" aria-selected="false" aria-controls="dt-compare" data-dtab="dt-compare" type="button">Сравнение и 3 модели жилья</button>
+      <button class="tab-btn dev-tab" role="tab" aria-selected="false" aria-controls="dt-russia" data-dtab="dt-russia" type="button">Российская опора и риски</button>
+      <button class="tab-btn dev-tab" role="tab" aria-selected="false" aria-controls="dt-manifesto" data-dtab="dt-manifesto" type="button">Слои программирования и Манифест</button>
+    </div>
+
+    <div class="tab-panel active" id="dt-images" role="tabpanel">
+      <div class="seg-row">
+        <div class="filter-bar" id="devImgSeg" style="margin-bottom:0"></div>
+        <div class="seg-pill" id="devHorSeg" role="group" aria-label="Горизонт"></div>
+      </div>
+      <div class="card" id="devImgOut"></div>
+    </div>
+
+    <div class="tab-panel" id="dt-compare" role="tabpanel">
+      <div class="grid g-3 mb-12">
+        <article class="card t-primary">
+          <div class="kicker">Модель 1 · РФ / Институциональная</div>
+          <h3>ДОМ.РФ и КРТ</h3>
+          <p class="sub">Банковское ПФ (10,2 трлн ₽, эскроу 69% <span class="badge b-V">V</span>), 1315 территорий КРТ (210 млн м²), лимит ПФ 2 трлн ₽; плановая цель к 2030 — активы 11 трлн ₽, ввод 100 млн м² <span class="badge b-V">V</span>.</p>
+        </article>
+        <article class="card t-warning">
+          <div class="kicker" style="color:var(--warning)">Модель 2 · США / Частный капитал</div>
+          <h3>SFR / REIT (Аренда как актив)</h3>
+          <p class="sub">Институциональные фонды владеют целыми кварталами и сдают жильё как сервис (Single-Family Rental / REIT). Секьюритизация арендных потоков <span class="badge b-M">M</span>.</p>
+        </article>
+        <article class="card t-success">
+          <div class="kicker success">Модель 3 · Швейцария / Кооперативы</div>
+          <h3>Cost-Rent и CLT (Цюрих)</h3>
+          <p class="sub">Земля у траста (CLT ~99 лет), здание у кооператива (1 человек = 1 голос, пай ≥10%, аренда по себестоимости). Цель Цюриха — 33% к 2050 <span class="badge b-V">V</span>.</p>
+        </article>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Параметр</th><th>A · Индустриально-финансовый</th><th>B · Сетевой и сообществ</th><th>C · Техноэкономический</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Ключевой драйвер</strong></td><td>Банки, девелопер, программы КРТ</td><td>Сообщества, земельные трасты, ВИЭ, шеринг</td><td>Платформы клиринга, соинвестирование</td></tr>
+            <tr><td><strong>Инженерная база</strong></td><td>Заводской модуль (Швеция 45%, Япония 15% <span class="badge b-V">V</span>)</td><td>Экоматериалы, крышные ВИЭ, IoT, шеринг</td><td>Три уровня: каркас, инфобаза, платформа прав</td></tr>
+            <tr><td><strong>Финансы</strong></td><td>ПФ, эскроу, облигации ДОМ.РФ</td><td>Паевой капитал ≥10%, возобновляемые фонды</td><td>Обмен доступами к активам, токены долей</td></tr>
+            <tr><td><strong>Правовой режим</strong></td><td>Частная собственность / длинная аренда</td><td>Земля у траста (CLT), здание у кооператива</td><td>Динамическая совместная собственность</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="dt-russia" role="tabpanel">
+      <div class="grid g-3" id="devRussiaGrid"></div>
+    </div>
+
+    <div class="tab-panel" id="dt-manifesto" role="tabpanel">
+      <div class="grid g-3 mb-12">
+        <article class="card">
+          <div class="kicker">Слой 1 программирования</div>
+          <h3>Субъект развития и партнёрства</h3>
+          <p class="sub">Кто собирает территорию: государство/КРТ, девелопер-оператор, корпорация или кооператив жителей.</p>
+        </article>
+        <article class="card">
+          <div class="kicker">Слой 2 программирования</div>
+          <h3>Нормы, права и финансы</h3>
+          <p class="sub">Отделение капитала от м²: эскроу/ПФ, ЗПИФ/REIT, расщепление прав (CLT), единица расчёта — человеко-дни и SLA сервиса среды.</p>
+        </article>
+        <article class="card">
+          <div class="kicker">Слой 3 программирования</div>
+          <h3>Уклады и сообщества</h3>
+          <p class="sub">«Незапрограммированные пустоты», проницаемость районов, локальное самоуправление дворов и кварталов.</p>
+        </article>
+      </div>
+      <div class="card l-warning">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <h3>Манифест спатиализаторов (голосом 2050 года)</h3>
+          <span class="badge b-H">Constructed · визионерская конструкция</span>
+        </div>
+        <p class="sub">«Конец эпохи „оквадрачивания“. Опираясь на <strong>Лефевра</strong> (право на город), <strong>де Сото</strong> (институционализация живой среды) и <strong>Бурдьё</strong> (смерть архитектурной сегрегации), девелопер становится социальным архитектором и оператором пространства.» <em>Оговорка: образы децентрализации столиц и «кочующих ставок» — художественная конструкция 2050 года, не факт.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: MIKROKOSM — DISTRICT OPERATIONS MANAGEMENT -->
+  <section id="mikrokosm">
+    <div class="kicker success">03 · Контур II · Новая модель девелопмента (Пленар М3 + корпус эксплуатации кварталов)</div>
+    <h2>«Микрокосм»: управление эксплуатацией квартала, эталоны и паспорт проверки</h2>
+    <p class="lead">Синтез презентации пленара М3 группы «Девелопмент» (26.11.2026) и мирового корпуса по управлению эксплуатацией кварталов (District-as-a-Service, place-keeping, цифровые ОС и роботизация FM).</p>
+
+    <div class="tablist" role="tablist" aria-label="Вкладки раздела Микрокосм">
+      <button class="tab-btn mk-tab" role="tab" aria-selected="true" aria-controls="mk-model" data-mktab="mk-model" type="button">Модель «Микрокосм» (М3)</button>
+      <button class="tab-btn mk-tab" role="tab" aria-selected="false" aria-controls="mk-cases" data-mktab="mk-cases" type="button">4 мировых эталона</button>
+      <button class="tab-btn mk-tab" role="tab" aria-selected="false" aria-controls="mk-forecasts" data-mktab="mk-forecasts" type="button">Прогнозы 2025–2040 и O&amp;M</button>
+      <button class="tab-btn mk-tab" role="tab" aria-selected="false" aria-controls="mk-risks" data-mktab="mk-risks" type="button">4 риска и паспорт проверки</button>
+    </div>
+
+    <div class="tab-panel active" id="mk-model" role="tabpanel">
+      <div class="grid g-2 mb-12">
+        <article class="card l-error">
+          <div class="kicker" style="color:var(--error)">Почему старая модель м² ломается (М3)</div>
+          <ul class="list">
+            <li><strong>Девелопера съедает финансовый институт:</strong> при доходе семьи 200 тыс. ₽/мес и платеже 100 тыс. ₽ (ПДН 50%) кредит на 20 лет сжимается с <strong>13,96 млн ₽</strong> (6%) до <strong>6,48 млн ₽</strong> (18%) — <strong>−53,6% (~−54%)</strong> покупательной способности <span class="badge b-V">V</span>.</li>
+            <li><strong>Дилемма государства:</strong> накопленный импульс поддержки домостроения за 2024–2026 ≈ <strong>4,78 трлн ₽</strong> (<strong>1 593 тыс. ₽</strong> на 1 занятого против 735 тыс. в автопроме) <span class="badge b-S">S</span> — продолжать в прежнем масштабе нельзя, резко свернуть — риск для занятости.</li>
+            <li><strong>Выручка фиксируется в день продажи:</strong> дальнейший рост дохода семьи и её траты на жизнь проходят мимо девелопера.</li>
+          </ul>
+        </article>
+        <article class="card l-success">
+          <div class="kicker success">Гипотеза «Микрокосма» (15-минутный квартал) <span class="badge b-H">H</span></div>
+          <ul class="list">
+            <li><strong>Геометрия (Strelka KB):</strong> 14–55 га, 5–10 мин пешком, 10–30% общественно-деловой инфраструктуры; Центр городской жизни снижает затраты времени на перемещения в <strong>2 раза</strong> <span class="badge b-S">S</span>.</li>
+            <li><strong>3 слоя выручки оператора (гипотеза <span class="badge b-H">H</span>):</strong> (1) продажа/аренда жилья → (2) комиссия с регулярных услуг квартала → (3) программы развития (наставничество, карьера, проекты).</li>
+            <li><strong>Замкнутый контур спроса <span class="badge b-H">H</span>:</strong> жители пополняют баланс по подписке + работодатели МСБ софинансируют подписку; оператор собирает предзаказы и помогает соседу открыть бизнес (напр., кофейню), получая комиссию с заказов.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="kicker mt-16">7 функциональных контуров эксплуатации квартала <span class="badge b-H">H</span></div>
+      <div class="grid g-4">
+        <div class="card"><strong style="display:block;margin-bottom:4px">1. Проживание и среда</strong><span class="sub">Циркадный свет, чистый воздух, многосценарные дворы, умное управление домом.</span></div>
+        <div class="card"><strong style="display:block;margin-bottom:4px">2. Здоровье и Longevity</strong><span class="sub">Медкабинет, диагностика, профилактика ЗОЖ, долголетие как метрика.</span></div>
+        <div class="card"><strong style="display:block;margin-bottom:4px">3. Образование и детство</strong><span class="sub">Образование как сервис (онлайн/офлайн), мастерские, занятия 3 поколений.</span></div>
+        <div class="card"><strong style="display:block;margin-bottom:4px">4. Социализация</strong><span class="sub">Соседский центр, клубы; метрика — регулярные касания и доля лидеров клубов.</span></div>
+        <div class="card"><strong style="display:block;margin-bottom:4px">5. Занятость</strong><span class="sub">Коворкинги, лаборатории, подбор резидентов с компетенциями, корпкультура.</span></div>
+        <div class="card"><strong style="display:block;margin-bottom:4px">6. Уход за животными</strong><span class="sub">Выгул, инфраструктура для питомцев и локальные сервисы в шаговой доступности.</span></div>
+        <div class="card" style="grid-column: span 2"><strong style="display:block;margin-bottom:4px">7. Роботизированная эксплуатация</strong><span class="sub">Уборка МОП/фасадов/улиц, доставка, сортировка, маршруты роботов и сервис их обслуживания.</span></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="mk-cases" role="tabpanel">
+      <div class="grid g-2" id="mkCasesGrid"></div>
+    </div>
+
+    <div class="tab-panel" id="mk-forecasts" role="tabpanel">
+      <div class="grid g-4 mb-12">
+        <div class="card">
+          <div class="kicker">Платформы Smart City</div>
+          <div class="kpi-val primary">$337 млрд</div>
+          <div class="sub mt-12">Прогноз к 2033 г. (с $65 млрд в 2025, CAGR 23,7%; Grand View) <span class="badge b-M">M</span></div>
+        </div>
+        <div class="card">
+          <div class="kicker success">Сервисные роботы</div>
+          <div class="kpi-val">~250 000 / год</div>
+          <div class="sub mt-12">Глобальные продажи +24% за 2025 г. (IFR World Robotics 2026) <span class="badge b-S">S</span></div>
+        </div>
+        <div class="card">
+          <div class="kicker">Открытая интеграция</div>
+          <div class="kpi-val primary">W3C WoT / OPC UA</div>
+          <div class="sub mt-12">Заявленное снижение затрат на интеграцию зданий (Siemens + Azure) <span class="badge b-S">S</span></div>
+        </div>
+        <div class="card">
+          <div class="kicker" style="color:var(--error)">Стоимость O&amp;M цифры</div>
+          <div class="kpi-val error">Не валидирована</div>
+          <div class="sub mt-12">O&amp;M цифровой ОС — существенная статья; доля требует расчёта для конкретного квартала <span class="badge b-H">H</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Как финансируется эксплуатация квартала (District-as-a-Service)</h3>
+        <div class="grid g-3 mt-12">
+          <div class="info-cell"><div class="lbl">1. Value Capture / BID / TIF</div>До 45% затрат на инфраструктуру потенциально покрывается монетизацией прироста стоимости недвижимости (оценка McKinsey <span class="badge b-M">M</span>): целевые сборы BID (70,5% выручки NYC BIDs <span class="badge b-V">V</span>), бонды TIF.</div>
+          <div class="info-cell"><div class="lbl">2. Конвергентный Split Billing</div>Биллинговые платформы расщепляют счета между муниципалитетом, УК, жителями и работодателями МСБ — подписка + usage-based pricing <span class="badge b-S">S</span>.</div>
+          <div class="info-cell"><div class="lbl">3. Оптимизация энергии и FM</div>Адаптивный HVAC по присутствию — до −22% энергии <span class="badge b-S">S</span>; микросеть AEMS (Kashiwa-no-ha) — −26% пика <span class="badge b-S">S</span>; цели Punggol ODP — до 20–30% экономии энергии <span class="badge b-E">E</span>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="mk-risks" role="tabpanel">
+      <div class="grid g-2 mb-12">
+        <article class="card t-error">
+          <h3>1. Пропасть O&amp;M и миф продажи сырых данных</h3>
+          <p class="sub">Смарт-кварталы строятся на CAPEX/гранты, но поддержка цифровой ОС требует постоянных операционных расходов <span class="badge b-H">H</span>. Опыт 100 умных городов Индии (12,5 тыс. каталогов) показал: сырые макроданные без прикладной аналитики не находят спроса <span class="badge b-S">S</span>.</p>
+        </article>
+        <article class="card t-error">
+          <h3>2. Вендор-локин и зоопарк протоколов</h3>
+          <p class="sub">Лифты, СКУД, чиллеры и пожарные системы работают на закрытых протоколах. Без открытого middleware (W3C WoT / OPC UA / ODP) квартал превращается в неинтегрируемый набор коробок <span class="badge b-S">S</span>.</p>
+        </article>
+        <article class="card t-error">
+          <h3>3. Приватность и кибербезопасность OT/BMS</h3>
+          <p class="sub">Сквозной трекинг вызывает сопротивление жителей и регуляторные запреты. Удалённый доступ к инженерным сетям (OT/BMS) — критическая цель кибератак (CSA Singapore) <span class="badge b-S">S</span>.</p>
+        </article>
+        <article class="card t-error">
+          <h3>4. Джентрификация и один якорный инвестор</h3>
+          <p class="sub">Модель, завязанная на одного спонсора без ЧГП и ассоциации жителей (как в Kashiwa-no-ha или NYC BIDs), рушится при смене стратегии спонсора <span class="badge b-S">S</span>.</p>
+        </article>
+      </div>
+
+      <div class="card l-primary">
+        <div class="kicker">Паспорт проверки модели «Микрокосм» (до валидации остаётся [H])</div>
+        <div class="table-wrap mt-12">
+          <table>
+            <thead>
+              <tr><th>Элемент модели</th><th>Текущее состояние (30.11.2026)</th><th>Что нужно зафиксировать для теста</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Объект</strong></td><td>15-минутный квартал (14–55 га), 7 контуров среды <span class="badge b-H">H</span></td><td>Один конкретный существующий ЖК / квартал для пилота</td></tr>
+              <tr><td><strong>Плательщик</strong></td><td>Не назван однозначно (жители, работодатели МСБ, арендаторы?) <span class="badge b-H">H</span></td><td>Кто подписывает договор и платит первым рублём</td></tr>
+              <tr><td><strong>За что платит и SLA</strong></td><td>Регулярные сервисы, связи, программы развития — без метрик SLA</td><td>Конкретный регламент уровня сервиса и юридическое обязательство оператора</td></tr>
+              <tr><td><strong>Исполнитель</strong></td><td>Девелопер-оператор + локальные предприниматели из числа жителей</td><td>Юрлицо оператора, договорная схема и ответственность за сбой</td></tr>
+              <tr><td><strong>Стоимость и экономика O&amp;M</strong></td><td>Не посчитана (нет P&amp;L одного квартала и бюджета поддержки ОС)</td><td>Полная смета O&amp;M на 12 мес. против подтверждённой подписки/комиссии</td></tr>
+              <tr><td><strong>Измеримый результат</strong></td><td>Гипотеза: рост выручки с жителя и снижение оттока</td><td>Оплаченные подписки и повторные заказы за 60 дней пилота</td></tr>
+              <tr><td><strong>Условие остановки (Falsifier)</strong></td><td>Не задано в презентации М3</td><td>&lt;10% активных подписок среди жителей или отказ работодателей софинансировать пилот</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SHEARING LAYERS -->
+  <section id="layers">
+    <div class="kicker">04 · Связка трёх контуров (Стюарт Брэнд)</div>
+    <h2>Shearing Layers: девелопер → оператор квартала → ИИ-агент дома</h2>
+    <p class="lead">Нажмите на слой здания, чтобы увидеть, где стыкуются капитальный девелопмент (Structure/Skin), эксплуатация «Микрокосма» (Services) и агентизация домоустройства (Space Plan/Stuff) <span class="badge b-M">M</span>.</p>
+
+    <div class="grid g-layers">
+      <div id="layerStack" role="group" aria-label="Слои здания Стюарта Брэнда"></div>
+      <div class="card" id="layerDetail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: TRENDS & FORCES -->
+  <section id="trends">
+    <div class="kicker">05 · Контур III · Длинные волны домоустройства</div>
+    <h2>8 мегатрендов (20+ лет), 5 сил вне агентов и протоколы</h2>
+
+    <div class="tablist" role="tablist" aria-label="Вкладки раздела Тренды">
+      <button class="tab-btn tr-tab" role="tab" aria-selected="true" aria-controls="tab-megatrends" data-tab="tab-megatrends" type="button">8 мегатрендов (20+ лет)</button>
+      <button class="tab-btn tr-tab" role="tab" aria-selected="false" aria-controls="tab-forces" data-tab="tab-forces" type="button">5 сил вне агентов</button>
+      <button class="tab-btn tr-tab" role="tab" aria-selected="false" aria-controls="tab-protocols" data-tab="tab-protocols" type="button">Протоколы (MCP / ACP / UCP / AP2)</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-megatrends" role="tabpanel">
+      <div class="filter-bar" id="trendFilters" role="group" aria-label="Фильтр мегатрендов">
+        <button class="f-btn active" type="button" data-tfilter="all">Все (8)</button>
+        <button class="f-btn" type="button" data-tfilter="against">Против D2C (4)</button>
+        <button class="f-btn" type="button" data-tfilter="for">За D2C (3)</button>
+        <button class="f-btn" type="button" data-tfilter="neutral">Нейтрально (1)</button>
+      </div>
+      <div class="grid g-2" id="trendsGrid"></div>
+    </div>
+
+    <div class="tab-panel" id="tab-forces" role="tabpanel">
+      <div class="grid g-3" id="forcesGrid"></div>
+    </div>
+
+    <div class="tab-panel" id="tab-protocols" role="tabpanel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Протокол / Игрок</th><th>Роль</th><th>Статус (2025–2026)</th><th>Барьер в РФ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>MCP</strong> (Anthropic)</td><td>Подключение агентов к каталогам и параметрам совместимости</td><td>Де-факто стандарт интеграции <span class="badge b-S">S</span></td><td>У фабрик нет структурированных «Golden Record» фидов</td></tr>
+            <tr><td><strong>ACP / Checkout</strong> (OpenAI)</td><td>Покупка и checkout внутри диалога / плагинов</td><td>Checkout развивается; доступность зависит от региона, продавца и типа интеграции <span class="badge b-V">V</span></td><td>Нет локального шлюза и валидированного пользовательского мандата</td></tr>
+            <tr><td><strong>UCP &amp; AP2</strong> (Google, Shopify)</td><td>Протокол коммерции и делегированных платежей</td><td>Публичные спецификации и пилоты <span class="badge b-S">S</span></td><td>Схема делегированного платежа и мандата в РФ не валидирована</td></tr>
+            <tr><td><strong>VIC / Agent Pay</strong> (Visa, MC)</td><td>Токены платежей и верификация агента (KYA)</td><td>Первые B2B-пилоты <span class="badge b-S">S</span></td><td>В 289-ФЗ прямой обязанности открыть внешний API не установлено <span class="badge b-V">V</span></td></tr>
+            <tr><td><strong>Встроенные боты МП</strong></td><td>Удержание клиента внутри экосистемы</td><td>ИИ-ассистент Яндекс Маркета запущен 29.04.2025 <span class="badge b-S">S</span></td><td>Площадки ограничивают скрейпинг и монетизируют выдачу сами</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: ECONOMICS & ANOMALIES -->
+  <section id="economics">
+    <div class="kicker">06 · Экономика стыков и барьеры D2C</div>
+    <h2>Симулятор издержек канала и 5 аномалий рынка</h2>
+
+    <div class="card mb-12">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+        <label for="checkSlider" style="font-weight:700;font-size:14px">Размер заказа / проекта обустройства (непрерывная модель <span class="badge b-M">M</span>)</label>
+        <span id="checkValue" class="mono" style="font-size:16px;font-weight:700;color:var(--primary)">80 000 ₽</span>
+      </div>
+      <input type="range" id="checkSlider" min="5000" max="500000" step="5000" value="80000">
+      <div class="slider-labels">
+        <span>5 000 ₽ (чек МП)</span>
+        <span>100 000 ₽ (медиана)</span>
+        <span>500 000 ₽ (модуль)</span>
+      </div>
+
+      <div class="grid g-3 mt-16">
+        <div class="info-cell">
+          <div class="lbl">1. Маркетплейс (42% база)</div>
+          <div class="kpi-val" id="mpCost">—</div>
+          <div class="bar-track"><div class="bar-fill" id="mpBar" style="background:var(--warning)"></div></div>
+          <p class="sub" id="mpDesc"></p>
+        </div>
+        <div class="info-cell">
+          <div class="lbl">2. Прямой D2C КГТ (2 500 ₽ + 24%)</div>
+          <div class="kpi-val" id="d2cCost">—</div>
+          <div class="bar-track"><div class="bar-fill" id="d2cBar" style="background:var(--error)"></div></div>
+          <p class="sub" id="d2cDesc"></p>
+        </div>
+        <div class="info-cell" style="border:2px solid var(--primary)">
+          <div class="lbl" style="color:var(--primary)">3. Модуль «Гарант целого» (18 000 ₽ + 8%) <span class="badge b-H">H</span></div>
+          <div class="kpi-val primary" id="modCost">—</div>
+          <div class="bar-track"><div class="bar-fill" id="modBar" style="background:var(--primary)"></div></div>
+          <p class="sub" id="modDesc"></p>
+        </div>
+      </div>
+      <p class="sub mt-12" id="simFormulaNote"></p>
+    </div>
+
+    <div class="grid g-3">
+      <article class="card t-error">
+        <h3>1. Российский парадокс DIY (65% vs 15,9%)</h3>
+        <p class="sub">В США 84,1% бюджета ремонта уходит подрядчикам <span class="badge b-M">M</span>, в РФ 65% планирующих делают ремонт сами <span class="badge b-V">V</span>. Пустое место «интегратора целого» в РФ шире.</p>
+      </article>
+      <article class="card t-error">
+        <h3>2. Микро-чек на площадках (2,6–5,0 тыс. ₽)</h3>
+        <p class="sub">Средний чек мебели на WB ~2,6 тыс. ₽, Ozon ~5,0 тыс. ₽ <span class="badge b-S">S</span>; 46% бюджетов ремонта в РФ — до 100 тыс. ₽ <span class="badge b-S">S</span>.</p>
+      </article>
+      <article class="card t-error">
+        <h3>3. Крах D2C-аренды и модульных стартапов</h3>
+        <p class="sub">В мебели: Feather, Fernish, Made.com, Homepolish <span class="badge b-S">S</span>; в модульной стройке: Veev (2023) и Katerra (2021) <span class="badge b-V">V</span> — капиталоёмкость убивает без плотности заказов.</p>
+      </article>
+      <article class="card t-error">
+        <h3>4. Капсуляция площадок и развитие checkout</h3>
+        <p class="sub">Выручка Ozon 615,7 млрд ₽ (+45%), услуги +52% (2024) <span class="badge b-S">S</span>. Агентный checkout в мире развивается, но зависит от региона, продавца и интеграции <span class="badge b-V">V</span>.</p>
+      </article>
+      <article class="card t-error">
+        <h3>5. Регуляторный и платёжный барьер в РФ</h3>
+        <p class="sub">Закон 289-ФЗ вступает в силу 01.10.2026: прямой обязанности открыть внешний API не установлено <span class="badge b-V">V</span>; схема делегированного платежа и пользовательского мандата для РФ не валидирована <span class="badge b-H">H</span>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 7: 3 SPACES -->
+  <section id="spaces">
+    <div class="kicker">07 · Распредмечивание деятельности</div>
+    <h2>Три пространства: от м² и SKU → к «Микрокосму» и Модулю пространства</h2>
+
+    <div class="seg-pill mb-12" role="group" aria-label="Переключатель уклада">
+      <button id="btnOld" type="button" aria-pressed="true">Старый уклад: м² и SKU</button>
+      <button id="btnNew" type="button" aria-pressed="false">Новый уклад: Микрокосм и Модуль</button>
+    </div>
+
+    <div class="grid g-3" id="spacesGrid"></div>
+  </section>
+
+  <!-- SECTION 8: SCENARIOS & FORK -->
+  <section id="scenarios">
+    <div class="kicker">08 · Сценарии (2026–2036) и стратегическая развилка</div>
+    <h2>Четыре разыгровки и два искусственных будущих</h2>
+
+    <div class="grid g-4 mb-12" id="scenarioNav" role="group" aria-label="Выбор сценария"></div>
+    <div class="card mb-12" id="scenarioDetail" aria-live="polite"></div>
+
+    <div class="grid g-2">
+      <article class="card t-primary">
+        <div class="kicker">Искусственное будущее А</div>
+        <h3>«Хозяин целого» / «Оператор квартала» <span class="badge b-H">H</span></h3>
+        <p class="sub">Ответственность за готовую комнату (входная транзакция) и регулярные сервисы/связи квартала («Микрокосм») по подписке и мандату клиента.</p>
+      </article>
+      <article class="card t-plum">
+        <div class="kicker" style="color:var(--plum)">Искусственное будущее Б</div>
+        <h3>«Владелец открытой нормы / ОС» <span class="badge b-H">H</span></h3>
+        <p class="sub">Открытый машиночитаемый стандарт совместимости (MCP/DPP для дома + W3C WoT / Urban Open Platform для квартала), через который работают все агенты и операторы.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 9: SOURCES -->
+  <section id="sources">
+    <div class="kicker">09 · Доказательная база и проверяемые первоисточники</div>
+    <h2>Реестр ключевых источников (4 корпуса, 331 позиция — уникальность не проверена)</h2>
+    <p class="lead">Ссылки на внутренние рабочие блокноты не публикуются из соображений NDA; ниже приведены открытые первоисточники и сводные блоки по всем четырём корпусам.</p>
+
+    <label for="srcSearch" class="sr-only">Поиск по источникам</label>
+    <input type="search" id="srcSearch" class="search-input" placeholder="Поиск по источникам (Kashiwa, Punggol, BID, КРТ, 289-ФЗ, Лефевр, IKEA, Matter)...">
+
+    <div class="filter-bar" id="srcFilters" role="group" aria-label="Фильтр источников">
+      <button class="f-btn active" type="button" data-scat="all">Все</button>
+      <button class="f-btn" type="button" data-scat="ops">Квартал / FM</button>
+      <button class="f-btn" type="button" data-scat="dev">Девелопмент</button>
+      <button class="f-btn" type="button" data-scat="visionaries">Визионеры</button>
+      <button class="f-btn" type="button" data-scat="agentic">Агенты</button>
+      <button class="f-btn" type="button" data-scat="housing">Жильё</button>
+      <button class="f-btn" type="button" data-scat="russia">РФ</button>
+    </div>
+
+    <div id="srcCount" class="sub mb-12"></div>
+    <div id="sourcesList" class="grid g-3 sources-grid"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div><strong>П34 · Атлас визионеров (2026–2050)</strong> · Материал для изучения участниками Практикума. Без персональных данных, без внешних CDN.</div>
+    <div>Сверки: Ozon 615,7 млрд ₽ — общая выручка (+45%), услуги +52% <span class="badge b-S">S</span> · Аренда РФ 5,1 → 5,8 млн семей <span class="badge b-E">E</span>.</div>
+  </div>
+</footer>
+
+<script>
+// Theme toggle
+const themeBtn = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('p34-atlas-theme');
+if (savedTheme === 'dark' || savedTheme === 'light') {
+  document.documentElement.setAttribute('data-theme', savedTheme);
+}
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const next = (cur === 'dark' || (!cur && prefersDark)) ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('p34-atlas-theme', next);
+});
+
+// 1. 22 Visionaries
+const visionaries = [
+  { name: "Анри Лефевр", work: "«Право на город» / Производство пространства", camp: "dev", campLabel: "Девелопмент",
+    thesis: "Город — не стерильный чертёж сверху («задуманное пространство»), а живая социальная практика обитателей («переживаемое пространство»).",
+    housing: "Отказ от диктата рендеров и POPS; девелопер оставляет «незапрограммированные пустоты», а дворы переходят в управление сообществ." },
+  { name: "Пьер Бурдьё", work: "Габитус и символический капитал", camp: "dev", campLabel: "Девелопмент",
+    thesis: "Физическое пространство воспроизводит социальную иерархию: капитал возводит заборы и формирует классовую сегрегацию.",
+    housing: "Переворот статусного фильтра: вместо закрытых клубных домов ценностью становится проницаемость района и плотность связей." },
+  { name: "Эрнандо де Сото", work: "«Загадка капитала»", camp: "dev", campLabel: "Девелопмент",
+    thesis: "Богатство территории скрыто в неформальных практиках жителей, которые становятся капиталом только при юридическом оформлении прав.",
+    housing: "Девелопер выступает институциональным интерфейсом, помогая горожанам капитализировать локальную среду вместо монопольного изъятия ренты." },
+  { name: "Элинор Остром", work: "Управление общим (Governing the Commons)", camp: "dev", campLabel: "Девелопмент",
+    thesis: "Сообщества способны устойчиво управлять общими ресурсами без приватизации и госмонополии через полицентричные правила.",
+    housing: "Основа образа B: расщепление прав — земля в трасте (CLT ~99 лет), здание в кооперативе (1 человек = 1 голос), аренда по себестоимости." },
+  { name: "Сергей Чернышёв", work: "Письма о техноэкономике №1–9 / «Иное»", camp: "dev", campLabel: "Девелопмент",
+    thesis: "Главный источник стоимости — институциональный инжиниринг, платформы клиринга долей и соинвестирование граждан и поставщиков.",
+    housing: "Основа образа C: 3 уровня (каркас, инфобаза, платформа прав) и обмен доступами к активам вместо банковского кредита (авторские оценки без формул)." },
+  { name: "Джереми Рифкин", work: "Общество нулевых предельных издержек", camp: "dev", campLabel: "Девелопмент",
+    thesis: "Конвергенция IoT, распределённой энергетики (ВИЭ) и логистического интернета превращает здания в узлы генерации (просьюмеры).",
+    housing: "Энергоактивные кварталы с крышными ВИЭ, шерингом транспорта и домами из биоматериалов (прогноз/конструкция на 2050)." },
+  { name: "Луис Беттенкур и Майкл Бэтти", work: "Urban Scaling (Санта-Фе / UCL)", camp: "dev", campLabel: "Девелопмент",
+    thesis: "Инновации и доходы города растут суперлинейно (β ≈ 1,15), а физические сети оптимизируются сублинейно (β ≈ 0,85).",
+    housing: "Агломерационная плотность удешевляет прокладку сетей, но повышает цену мобильности — девелопмент обязан строить полицентричные узлы." },
+  { name: "Эдвард Глейзер, Дж. Гьюрко и Ричард Флорида", work: "Wharton Index / «Новый городской кризис»", camp: "dev", campLabel: "Девелопмент",
+    thesis: "Жёсткое регулирование землепользования в «городах-суперзвёздах» сдерживает предложение, взвинчивая цены и вымывая средний класс.",
+    housing: "Спрос и девелопмент смещаются в полицентричные субкластеры и доступную институциональную аренду." },
+  { name: "Карлос Морено", work: "«15-минутный город» / Хроно-урбанизм", camp: "ops", campLabel: "Эксплуатация квартала",
+    thesis: "Качество жизни обратно пропорционально времени на дорогу; 6 базовых функций (жизнь, работа, снабжение, здоровье, учёба, досуг) — в 15 мин пешком.",
+    housing: "Оператор квартала управляет временем и ритмами: помещения работают как динамические хронотопы (днём школа/офис, вечером клуб)." },
+  { name: "Джейн Джекобс", work: "The Death and Life of Great American Cities", camp: "ops", campLabel: "Эксплуатация квартала",
+    thesis: "Естественная безопасность («глаза на улице») и жизнеспособность квартала рождаются из смешения функций и активного фронта первых этажей.",
+    housing: "Качественный place-keeping строится не на заборах, а на управлении retail mix, поддержке локального малого бизнеса и живых витринах." },
+  { name: "Ян Гейл", work: "«Города для людей» (Cities for People)", camp: "ops", campLabel: "Эксплуатация квартала",
+    thesis: "Проектирование и эксплуатация среды на уровне глаз пешехода стимулируют общественную жизнь и культуру встреч.",
+    housing: "Инвестиции оператора в микроклимат, безбарьерную среду, озеленение и уличную мебель напрямую повышают капитализацию коммерческих площадей." },
+  { name: "Торстен Хегерстранд", work: "География времени (Time-Geography)", camp: "ops", campLabel: "Эксплуатация квартала",
+    thesis: "Поведение и потребности людей привязаны к жёстким суточным коридорам и пространственно-временным траекториям.",
+    housing: "Эксплуатационные сервисы (уборка, логистика, климат, бронирование общих зон) должны синхронизироваться с суточными ритмами жителей." },
+  { name: "Ральф-Мартин Соэ", work: "Urban Open Platform / Borderless Smart Cities", camp: "ops", campLabel: "Эксплуатация квартала",
+    thesis: "Закрытые решения («умный город в коробке») ведут к вендор-локину; нужна открытая модульная архитектура данных (data mesh, X-Road).",
+    housing: "Цифровая ОС квартала должна строиться как независимый открытый middleware (API, W3C WoT, OPC UA), отделяя данные от поставщиков «железа»." },
+  { name: "Стюарт Брэнд", work: "How Buildings Learn — Shearing Layers", camp: "space", campLabel: "Архитектура дома",
+    thesis: "Здание состоит из 5 слоёв разной скорости: Structure (30–300 лет), Skin (20–50), Services (7–15), Space plan (3–30), Stuff.",
+    housing: "Мост между девелопментом, эксплуатацией и домоустройством: рынок смещается к гибкой замене внутренних слоёв «без ремонта»." },
+  { name: "Кристофер Александер", work: "A Pattern Language (Язык шаблонов)", camp: "space", campLabel: "Архитектура дома",
+    thesis: "Живая среда строится из языка повторяемых пространственных паттернов, ориентированных на благополучие человека.",
+    housing: "И продукт дома, и сервисные регламенты квартала формируются как гибкие совместимые паттерны («зона WFH», «соседский центр»)." },
+  { name: "Алвин Тоффлер", work: "«Третья волна» — Просьюмер (Prosumer)", camp: "space", campLabel: "Архитектура дома",
+    thesis: "Стирается граница между производителем и потребителем: житель становится «просьюмером», участвуя в сборке среды и сервисов.",
+    housing: "Жилец собирает пространство из модулей и сам становится локальным предпринимателем внутри квартала «Микрокосм»." },
+  { name: "Билл Гейтс", work: "AI-powered agents are the future of computing (2023)", camp: "agent", campLabel: "Агент клиента",
+    thesis: "ИИ-агенты заменят приложения и поисковые строки, став единым персональным интерфейсом ко всем услугам.",
+    housing: "Персональный агент забирает роль «входной двери» в обустройство и сервисы квартала; бренды становятся поставщиками данных." },
+  { name: "Док Сёрлз (Doc Searls)", work: "Project VRM / The Intention Economy", camp: "agent", campLabel: "Агент клиента",
+    thesis: "В «Экономике Намерений» покупатель заявляет интент через независимого агента (VRM), заставляя продавцов конкурировать.",
+    housing: "Потребитель задаёт габариты, бюджет и эко-нормы, а клиентский агент сталкивает фабрики и операторов в реальном времени." },
+  { name: "Кевин Келли", work: "1,000 True Fans (The Technium)", camp: "agent", campLabel: "Агент клиента",
+    thesis: "Цифровые сети позволяют узкому производителю существовать напрямую за счёт 1000 преданных клиентов без дистрибьюторов.",
+    housing: "Узкие мебельные, световые и локальные мастерские выходят на прямой спрос через агентский подбор по точным параметрам." },
+  { name: "Карлота Перес", work: "Technological Revolutions & Financial Capital", camp: "power", campLabel: "Платформы и физика",
+    thesis: "Технологические революции проходят фазы установки, разлома (frenzy) и системного развёртывания, перестраивая институты.",
+    housing: "Агентная коммерция и цифровые ОС кварталов переходят от хайповых пилотов к инфраструктурному развёртыванию." },
+  { name: "Сэм Альтман", work: "Moore's Law for Everything (2021)", camp: "power", campLabel: "Платформы и физика",
+    thesis: "Экспоненциальное удешевление интеллекта обнуляет стоимость когнитивного посредничества и консультаций.",
+    housing: "Торговая маржа посредников сжимается к нулю; ценность уходит в физическое исполнение — КГТ-логистику, замер, монтаж и эксплуатацию." },
+  { name: "Бен Томпсон", work: "Aggregation Theory (Stratechery, 2015)", camp: "power", campLabel: "Платформы и физика",
+    thesis: "Агрегаторы получают монопольную власть за счёт контроля пользователей и лучшего интерфейса с нулевыми предельными издержками.",
+    housing: "Маркетплейсы удерживают маржу через ПВЗ и последнюю милю, закрывая API внешним ботам и запуская своих ассистентов." }
+];
+
+function renderVisionaries(filter = 'all') {
+  const items = filter === 'all' ? visionaries : visionaries.filter(v => v.camp === filter);
+  document.getElementById('visionariesGrid').innerHTML = items.map(v => `
+    <article class="card v-card">
+      <div class="v-head">
+        <div>
+          <h3 style="margin-bottom:2px">${v.name}</h3>
+          <div class="sub">${v.work}</div>
+        </div>
+        <span class="v-camp">${v.campLabel}</span>
+      </div>
+      <p class="sub">${v.thesis}</p>
+      <div class="v-foot"><strong>Вывод:</strong> ${v.housing} <span class="badge b-M">M</span></div>
+    </article>
+  `).join('');
+}
+renderVisionaries();
+
+document.getElementById('visionaryFilters').addEventListener('click', e => {
+  const btn = e.target.closest('.f-btn');
+  if (!btn) return;
+  document.querySelectorAll('#visionaryFilters .f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderVisionaries(btn.dataset.filter);
+});
+
+// 2. Development 2035-2050
+const devData = {
+  imgs: [
+    { id: "A", name: "A · Индустриально-финансовый", sub: "Заводской модуль, КРТ, проектное финансирование, ДОМ.РФ" },
+    { id: "B", name: "B · Сетевой и сообществ", sub: "Остром, Рифкин, земельные трасты (CLT), кооперативы Цюриха" },
+    { id: "C", name: "C · Техноэкономический", sub: "Чернышёв: соинвестирование, платформы клиринга, токены долей" }
+  ],
+  d: {
+    A: {
+      2035: [
+        ["Образ жизни", "Стандартные кварталы КРТ с предсказуемым качеством среды.", "H"],
+        ["Инженерия", "Объёмно-модульное заводское строительство: 66 модулей за 10 рабочих дней, сроки −20…−50%, отходы −24…−67% (NREL/DOE, США), но +20% $/ft² в первой серии.", "V"],
+        ["Финансы", "Проектное финансирование с эскроу: портфель 10,2 трлн ₽, покрытие эскроу 69% (ЦБ РФ, 01.01.2026).", "V"],
+        ["Права", "Частная собственность или ДДУ, залог прав по КРТ у банка; решения о среде принимает девелопер и оператор КРТ.", "V"],
+        ["Эксплуатация", "Сетевые управляющие компании девелопера, жёсткие регламенты.", "H"]
+      ],
+      2050: [
+        ["Образ жизни", "Жильё как сервис: подписка и институциональная аренда (SFR/REIT) вместо покупки.", "H"],
+        ["Инженерия", "Роботизированная замена и реконфигурация модулей внутри каркаса без сноса здания.", "H"],
+        ["Финансы", "Секьюритизация арендных потоков, пенсионные и институциональные инвесторы.", "M"],
+        ["Права", "Здание и земля в собственности фонда, у жителя временное право пользования по цифровому договору.", "H"],
+        ["Эксплуатация", "Предиктивный ремонт на базе IoT и систем управления зданием.", "H"]
+      ]
+    },
+    B: {
+      2035: [
+        ["Образ жизни", "Кооперативный образ жизни: общие пространства, шеринг транспорта (пример Kalkbreite, Цюрих).", "V"],
+        ["Инженерия", "Экостандарты (Minergie P Eco), крышные фотоэлектрические панели (цена солнца $79 → $0,55).", "V"],
+        ["Финансы", "Паевой капитал ≥10% стоимости, возобновляемые фонды, кооперативные облигации с господдержкой.", "V"],
+        ["Права", "Земля у траста (CLT) ~99 лет, здание у кооператива, один человек — один голос; аренда по себестоимости.", "V"],
+        ["Эксплуатация", "Совместное обслуживание жильцами, сети обмена опытом между кооперативами.", "V"]
+      ],
+      2050: [
+        ["Образ жизни", "Просьюмеры: жители производят и потребляют энергию и сервисы среды.", "M"],
+        ["Инженерия", "IoT, энергетический и логистический интернет, дома из биоматериалов на 3D-печати (конструкция Рифкина).", "H"],
+        ["Финансы", "Этичные банки, краудфандинг, фонды солидарности, немонетарный взаимозачёт.", "M"],
+        ["Права", "Общее достояние с разграничением прав по принципам Остром; спекулятивная перепродажа исключена.", "M"],
+        ["Эксплуатация", "Самоорганизующийся мониторинг и градуированные санкции за нарушение правил.", "M"]
+      ]
+    },
+    C: {
+      2035: [
+        ["Образ жизни", "Граждане и поставщики становятся соинвесторами местных проектов развития среды.", "M"],
+        ["Инженерия", "Три уровня: физический каркас, информационная база, платформа прав и стоимости.", "M"],
+        ["Финансы", "Обмен доступами к активам, токены долей; кейс завода «Сигнал» (авторская оценка «в 5 раз меньше денег» без расчётов).", "M"],
+        ["Права", "Динамическая совместная собственность, платформа пересчитывает доли участников (правовой формы в РФ нет).", "H"],
+        ["Эксплуатация", "Модульные коммунальные системы поставляются как вклад; платформа распределяет расходы.", "M"]
+      ],
+      2050: [
+        ["Образ жизни", "Граждане как совладельцы активов и пространств расселения.", "H"],
+        ["Инженерия", "Кибер-физические комплексы, достройка по смарт-контрактам платформы.", "H"],
+        ["Финансы", "Многосторонний клиринг стоимости, институциональные токены вместо банковского кредита.", "H"],
+        ["Права", "Права в распределённых реестрах, институт залогового капитала снят (авторская концепция).", "H"],
+        ["Эксплуатация", "Алгоритмическое управление без посредников.", "H"]
+      ]
+    }
+  },
+  ru: [
+    { name: "Образ A · Индустриально-финансовый", have: ["КРТ в ГрК РФ: 1315 территорий в 81 субъекте, 210 млн м² (03.2026) [V]", "ПФ 10,2 трлн ₽, эскроу 69% (ЦБ РФ) [V]", "Лимит ПФ ДОМ.РФ на КРТ — 2 трлн ₽ [V]"],
+      risks: ["Высокая ключевая ставка и падение покрытия эскроу", "Модуль в 1-й серии дороже (+20% $/ft²); закрытие Veev (2023) и Katerra (2021)", "65% объёмов КРТ в 6 регионах; социальная нагрузка снижает маржу"] },
+    { name: "Образ B · Сетевой и сообществ", have: ["Общие собрания собственников МКД"],
+      risks: ["Нет правовой формы расщепления земли и здания (CLT)", "Нет доступа к земле без передачи от государства и льгот ЖСК", "Риск захвата управления местной элитой и роста CAPEX на накопители"] },
+    { name: "Образ C · Техноэкономический", have: ["Методология ИПИ-ЛАБ, МИСИС, рабочие группы ТПП", "Один исторический кейс: завод «Сигнал» (2014)"],
+      risks: ["Нет правового статуса токенов и платформ клиринга", "Сопротивление банков, нотариусов и регистраторов", "Нужна фиатная ликвидность для налогов и зарплат"] }
+  ]
+};
+
+let devImg = "A", devHor = "2035";
+function renderDev() {
+  document.getElementById('devImgSeg').innerHTML = devData.imgs.map(im => `
+    <button type="button" data-img="${im.id}" class="f-btn dev-img-btn ${im.id === devImg ? 'active' : ''}">${im.name}</button>
+  `).join('');
+  document.getElementById('devHorSeg').innerHTML = ["2035", "2050"].map(h => `
+    <button type="button" data-hor="${h}" class="dev-hor-btn" aria-pressed="${h === devHor}">${h}</button>
+  `).join('');
+  const meta = devData.imgs.find(x => x.id === devImg);
+  const rows = devData.d[devImg][devHor];
+  document.getElementById('devImgOut').innerHTML = `
+    <div class="kicker">Горизонт ${devHor}</div>
+    <h3>${meta.name}</h3>
+    <p class="sub mb-12">${meta.sub}</p>
+    <div>${rows.map(([k, txt, st]) => `<div class="row-item"><strong class="mono" style="font-size:12px;color:var(--muted)">${k}</strong><div>${txt} <span class="badge b-${st}">${st}</span></div></div>`).join('')}</div>
+  `;
+}
+renderDev();
+document.getElementById('devImgSeg').addEventListener('click', e => { const b = e.target.closest('.dev-img-btn'); if (!b) return; devImg = b.dataset.img; renderDev(); });
+document.getElementById('devHorSeg').addEventListener('click', e => { const b = e.target.closest('.dev-hor-btn'); if (!b) return; devHor = b.dataset.hor; renderDev(); });
+document.getElementById('devRussiaGrid').innerHTML = devData.ru.map(r => `
+  <article class="card">
+    <h3>${r.name}</h3>
+    <div class="kicker success mt-12">Опора в РФ</div>
+    <ul class="list">${r.have.map(x => `<li>${x}</li>`).join('')}</ul>
+    <div class="kicker mt-12" style="color:var(--error)">Риски и ограничения</div>
+    <ul class="list">${r.risks.map(x => `<li>${x}</li>`).join('')}</ul>
+  </article>
+`).join('');
+
+function bindTabs(selector, panelIds, dataAttr) {
+  document.querySelectorAll(selector).forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll(selector).forEach(b => b.setAttribute('aria-selected', 'false'));
+      btn.setAttribute('aria-selected', 'true');
+      panelIds.forEach(id => document.getElementById(id).classList.remove('active'));
+      document.getElementById(btn.dataset[dataAttr]).classList.add('active');
+    });
+  });
+}
+bindTabs('.dev-tab', ['dt-images', 'dt-compare', 'dt-russia', 'dt-manifesto'], 'dtab');
+bindTabs('.mk-tab', ['mk-model', 'mk-cases', 'mk-forecasts', 'mk-risks'], 'mktab');
+bindTabs('.tr-tab', ['tab-megatrends', 'tab-forces', 'tab-protocols'], 'tab');
+
+// 3. Mikrokosm — 4 Global Benchmarks
+const mkCases = [
+  { name: "Kashiwa-no-ha Smart City (Япония)", org: "ЧГП: Mitsui Fudosan + UDCK + Токийский университет + Hitachi",
+    metrics: ["273 га (эко-ядро 45 га), радиус 2 км вокруг станции; высший рейтинг LEED-ND Platinum.", "Микросеть AEMS обеспечила снижение пикового потребления энергии на 26% за счёт перетока между офисами, ТЦ и жильём.", "Станция здоровья ASHITA (3 000 резидентов), шаттл 2,6 км; ОС Smart Life Pass экспортирована в Кобе."], status: "S" },
+  { name: "Punggol Digital District (Сингапур)", org: "Госдевелопер JTC + GovTech Singapore + Singtel (5G+)",
+    metrics: ["50 га; Open Digital Platform (ODP) объединяет 20 000+ IoT-сенсоров и цифровой двойник района.", "Официально заявленные цели / пилот JTC Summit: экономия энергии до 20–30%; пилотная цель сокращения штата FM (−50%) и роста удовлетворённости (+80%) не подтверждена как итог всего квартала.", "ODP координирует разнородные флоты сервисных роботов (клининг, патруль, доставка, лифты)."], status: "E" },
+  { name: "NYC BIDs — 76 операторов районов (США)", org: "Некоммерческие советы собственников, арендаторов и жителей под кураторством SBS",
+    metrics: ["Охват: 320 миль улиц, 57 000 зданий, 24,9 тыс. витрин; совокупные расходы FY25 — $216,37 млн (медиана бюджета $668 тыс.).", "Выручка $222,7 млн: 70,5% — спецсборы с недвижимости (assessment), 16,9% — контракты/услуги, 7,7% — фандрайзинг.", "Структура расходов: санитария 27%, управление 18%, маркетинг и события 15,6%, безопасность 14,9%."], status: "V" },
+  { name: "Siemensstadt Square (Берлин, Германия)", org: "Корпоративный оператор Siemens Real Estate + Microsoft",
+    metrics: ["76 га, €600 млн инвестиций, 1 млн м² площадей, 2 700 квартир.", "Переход от BIM-проектирования к City Information Model на базе Siemens Building X и Azure Digital Twins.", "Цель по энергоэффективности: −80% первичного энергопотребления к 2050 году."], status: "S" }
+];
+document.getElementById('mkCasesGrid').innerHTML = mkCases.map(c => `
+  <article class="card">
+    <div class="v-head"><div><h3>${c.name}</h3><div class="sub">${c.org}</div></div><span class="badge b-${c.status}">${c.status}</span></div>
+    <ul class="list mt-12">${c.metrics.map(m => `<li>${m}</li>`).join('')}</ul>
+  </article>
+`).join('');
+
+// 4. Shearing Layers (accessible buttons)
+const layersData = [
+  { id: "structure", name: "1. Structure — Каркас (Девелопмент)", sub: "Фундамент, стены, перекрытия", cycle: "30–300 лет",
+    owner: "Застройщик, банк (ПФ/эскроу), государство (КРТ)",
+    agentic: "Очень низкая — капитальные решения, ипотека, лицензирование",
+    shift: "Фонд стареет (США: 30 → 44 года [M]). В РФ девелопмент уходит в White Box (23,2% в Москве [S]).",
+    opportunity: "Застройщик останавливается на границе Structure/Skin — здесь возникает стык с оператором квартала и домоустройства." },
+  { id: "skin", name: "2. Skin — Оболочка и двор (Девелопмент / Микрокосм)", sub: "Фасады, кровля, дворы, первые этажи", cycle: "20–50 лет",
+    owner: "УК, оператор квартала (place-keeping / retail mix)",
+    agentic: "Средняя — цифровые двойники (BIM → CIM), управление уличным фронтом",
+    shift: "Заводская модульность (DOE: −20…−50% сроков [V]) + управление первыми этажами (Джекобс, NYC BIDs).",
+    opportunity: "Оператор «Микрокосма» превращает дворы и первые этажи в источник комиссионной выручки и капитализации [H]." },
+  { id: "services", name: "3. Services — Сети, свет и ОС квартала", sub: "Электрика, HVAC, микросети, IoT, роботы", cycle: "7–15 лет",
+    owner: "Оператор ОС квартала (ODP / Building X), производители Matter",
+    agentic: "Высокая — W3C WoT / OPC UA [S], AEMS (−26% пика [S]), Matter (7 100+ [M])",
+    shift: "Свет (≥250 лк melanopic EDI днём [M]) и климат управляются алгоритмически; роботы берут уборку и доставку.",
+    opportunity: "Открытая ОС квартала связывает инженерку дома с сервисами резидента (требуется расчёт O&M [H])." },
+  { id: "space", name: "4. Space Plan — Планировка (Точка разрыва)", sub: "Перегородки, кухни, встроенная мебель, WFH", cycle: "3–30 лет",
+    owner: "Сейчас: сам покупатель («подневольный прораб») или дизайнер (4–8% в РФ)",
+    agentic: "Главная точка стыка девелопмента и агентизации",
+    shift: "Удалёнка (~24% [M]) и 36% без радости дома (IKEA [M]). В РФ 65% делают ремонт сами [V].",
+    opportunity: "Новый объект: «Модуль пространства под сценарий» (зона WFH, White Box) с проверкой геометрии агентом и монтажом за 1 визит [H]." },
+  { id: "stuff", name: "5. Stuff — Вещи и подписка на сервисы", sub: "Мебель, текстиль, регулярные услуги квартала", cycle: "Месяцы – 3 года",
+    owner: "Маркетплейсы (WB, Ozon) vs подписка оператора «Микрокосма»",
+    agentic: "Максимальная — но физику последней мили держат площадки и локальные хабы",
+    shift: "Аренда (5,8 млн семей в РФ [E]) и мелкий чек (2,6–5,0 тыс. ₽ на МП [S]) смещают спрос в быстрые обновления.",
+    opportunity: "Агентизация монетизирует входную транзакцию дома, а «Микрокосм» — регулярные сервисы и связи жителей [H]." }
+];
+let activeLayer = "services";
+function renderLayers() {
+  document.getElementById('layerStack').innerHTML = layersData.map(l => `
+    <button type="button" class="layer-btn" data-layer="${l.id}" aria-pressed="${l.id === activeLayer}">
+      <div><strong style="display:block;font-size:14px">${l.name}</strong><span class="sub">${l.sub}</span></div>
+      <span class="mono" style="font-size:12px;font-weight:700;flex-shrink:0">${l.cycle}</span>
+    </button>
+  `).join('');
+  const cur = layersData.find(l => l.id === activeLayer);
+  document.getElementById('layerDetail').innerHTML = `
+    <div class="kicker">Цикл обновления: ${cur.cycle}</div>
+    <h3>${cur.name}</h3>
+    <p class="sub mb-12">${cur.shift}</p>
+    <div class="grid g-2 mb-12">
+      <div class="info-cell"><div class="lbl">Кто держит слой сейчас</div>${cur.owner}</div>
+      <div class="info-cell"><div class="lbl">Цифровизация / агентизация</div>${cur.agentic}</div>
+    </div>
+    <div class="note-box"><strong>Вывод:</strong> ${cur.opportunity}</div>
+  `;
+}
+renderLayers();
+document.getElementById('layerStack').addEventListener('click', e => { const btn = e.target.closest('.layer-btn'); if (!btn) return; activeLayer = btn.dataset.layer; renderLayers(); });
+
+// 5. Trends & Forces
+const megatrends = [
+  { title: "1. Сдвиг от DIY к DIFM (подряд)", period: "1995–2023 (30 лет)", verdict: "against", label: "Сильнейшее против D2C",
+    data: "В США доля DIY упала с 23,8% до 15,9% (2023) [M, JCHS]. Материалы выбирает подрядчик (B2B).",
+    ru: "Поправка РФ: 65% делают ремонт сами [V, ВЦИОМ 2024] — пустое место интегратора шире." },
+  { title: "2. «Generation Rent» (аренда)", period: "2000–2040 (20+ лет)", verdict: "against", label: "Сильное против D2C",
+    data: "Договоры на 11 мес.; 62% онлайн-мебели — до 15 тыс. ₽ [M]. Привязка к ПВЗ и возврату МП.",
+    ru: "В РФ аренда выросла с 5,1 до 5,8 млн семей (2020→2025) [E, ДОМ.РФ]." },
+  { title: "3. Урбанизация и плотность", period: "1950–2050 (70+ лет)", verdict: "against", label: "Умеренно против D2C",
+    data: "Городское население: <30% (1950) → 68% к 2050 г. [M, UN]. Усиливает масштаб ПВЗ.",
+    ru: "Прямая доставка КГТ через ТК уступает площадкам на единичном товаре." },
+  { title: "4. Старение жилищного фонда", period: "1993–2023 (30+ лет)", verdict: "against", label: "Умеренно против D2C",
+    data: "Медианный возраст дома в США: 30 → 44 года [M]. Замена систем требует лицензированного монтажа.",
+    ru: "В РФ старый фонд соседствует с White Box — критична стыковка инженерки." },
+  { title: "5. Silver Economy (60+)", period: "1990–2050 (30+ лет)", verdict: "for", label: "Поддерживает агентов",
+    data: "Население 60+: 901 млн → 2,1 млрд к 2050 г. [M, UN]. Агенты упрощают подбор aging-in-place.",
+    ru: "Запрос на сервис «привезли и установили» и квартальную медицину." },
+  { title: "6. Одиночные домохозяйства", period: "1990–2050 (30+ лет)", verdict: "for", label: "Поддерживает агентов",
+    data: "Размер семьи 3,5 → 3,2; в Швеции одиночных >50% [M]. Дефицит времени толкает к делегированию.",
+    ru: "Сдвиг к студиям, зонам WFH и соседским центрам." },
+  { title: "7. Переход на LED-платформы", period: "2000–2030 (20+ лет)", verdict: "for", label: "Поддерживает агентов",
+    data: "Вывод ртутных ламп по Минаматской конвенции к 2027–2030 [M]. Свет стал цифровым прибором.",
+    ru: "Нишевые производители выигрывают на машиночитаемых параметрах." },
+  { title: "8. Снижение мобильности", period: "2003–2023 (20+ лет)", verdict: "neutral", label: "Нейтрально",
+    data: "Срок жизни в одном доме в США: 13,8 → 16,1 лет [M]. Усиливает обновление без переезда.",
+    ru: "В РФ 92,7% фонда в собственности граждан [V]." }
+];
+function renderTrends(filter = 'all') {
+  const items = filter === 'all' ? megatrends : megatrends.filter(t => t.verdict === filter);
+  document.getElementById('trendsGrid').innerHTML = items.map(t => {
+    const vClass = t.verdict === 'against' ? 'b-H' : (t.verdict === 'for' ? 'b-V' : 'b-M');
+    return `<article class="card">
+      <div class="v-head"><div><strong style="font-size:14px">${t.title}</strong><div class="mono sub">${t.period}</div></div><span class="badge ${vClass}">${t.label}</span></div>
+      <p class="sub mt-12 mb-12">${t.data}</p>
+      <div class="note-box">${t.ru}</div>
+    </article>`;
+  }).join('');
+}
+renderTrends();
+document.getElementById('trendFilters').addEventListener('click', e => {
+  const btn = e.target.closest('.f-btn');
+  if (!btn) return;
+  document.querySelectorAll('#trendFilters .f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTrends(btn.dataset.tfilter);
+});
+
+const forces = [
+  { title: "Регулирование ЕС: ESPR, DPP, Right to Repair", speed: "Высокая скорость · Необратимо",
+    data: "ESPR с 18.07.2024; Right to Repair с 31.07.2026; DPP для мебели к 2029–2030 гг. [M].", impact: "Превращает мебель в структурированные данные." },
+  { title: "Циркадный свет (CIE S 026, WELL v2)", speed: "Умеренно-быстрая · Необратимо",
+    data: "Норматив ≥250 лк melanopic EDI днём, ≤10 лк вечером [M].", impact: "Продажа светового сценария вместо штучной лампы." },
+  { title: "Ambient Computing и Matter", speed: "Высокая скорость · Необратимо",
+    data: "7 100+ устройств Matter (2026), 900+ компаний в CSA; IKEA <$10 [M].", impact: "Локальная совместимость разрушает закрытые экосистемы." },
+  { title: "Цикл ремонта LIRA (2026–2027)", speed: "Циклическая · Средняя",
+    data: "Harvard JCHS: замедление ремонта до 2027 при рынке США >$600 млрд [M].", impact: "Ставка на пересборку структуры спроса, а не на рост." },
+  { title: "IKEA Life at Home", speed: "Долгий сдвиг · Необратимо",
+    data: "36% без радости дома; 54% ждут отдыха, 24% WFH [M].", impact: "Спрос на снятие бытового стресса не решается скидками МП." }
+];
+document.getElementById('forcesGrid').innerHTML = forces.map(f => `
+  <article class="card">
+    <strong style="display:block;margin-bottom:4px">${f.title}</strong>
+    <div class="mono" style="font-size:11px;color:var(--primary);margin-bottom:8px">${f.speed}</div>
+    <p class="sub mb-12">${f.data}</p>
+    <div class="note-box">${f.impact}</div>
+  </article>
+`).join('');
+
+// 6. Continuous Simulator (Codex P0 #3 & #4 fixed!)
+const slider = document.getElementById('checkSlider');
+const fmtRub = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+function updateSim() {
+  const val = Number(slider.value);
+  document.getElementById('checkValue').textContent = fmtRub(val);
+
+  // Continuous linear illustrative functions (no discontinuous jumps):
+  // MP: 42% (midpoint of 40-48% channel share)
+  const mpCost = val * 0.42;
+  const mpRawPct = Math.round((mpCost / val) * 100);
+
+  // D2C KGT: 2 500 ₽ min transport/handling + 24% logistics/returns friction
+  const d2cCost = 2500 + val * 0.24;
+  const d2cRawPct = Math.round((d2cCost / val) * 100);
+
+  // Turnkey Space Module: 18 000 ₽ fixed visit (measure + KGT + install) + 8% coordination/insurance
+  const modCost = 18000 + val * 0.08;
+  const modRawPct = Math.round((modCost / val) * 100);
+
+  // Exact computed break-even thresholds:
+  // Mod vs MP: 18000 / (0.42 - 0.08) = 52 941 ₽
+  // Mod vs D2C: (18000 - 2500) / (0.24 - 0.08) = 96 875 ₽
+  const beModVsD2C = Math.round((18000 - 2500) / (0.24 - 0.08));
+
+  document.getElementById('mpCost').textContent = `${fmtRub(mpCost)} (${mpRawPct}%)`;
+  document.getElementById('mpBar').style.width = `${Math.min(100, mpRawPct)}%`;
+  document.getElementById('mpDesc').textContent = val < 25000
+    ? "На мелком чеке ПВЗ и консолидированная логистика маркетплейса непобедимы."
+    : "Площадка берёт 40–48% цены (в модели 42%): комиссия, логистика, продвижение.";
+
+  document.getElementById('d2cCost').textContent = `${fmtRub(d2cCost)} (${d2cRawPct}%)`;
+  document.getElementById('d2cBar').style.width = `${Math.min(100, d2cRawPct)}%`;
+  document.getElementById('d2cDesc').textContent = val < 50000
+    ? "Минимальный тариф ТК + обратная логистика КГТ съедают значимую долю чека и не снимают риск сборки."
+    : "D2C дешевле МП на крупном чеке, но не решает замер, повреждения КГТ и монтаж — риск стыков остаётся на клиенте.";
+
+  document.getElementById('modCost').textContent = `${fmtRub(modCost)} (${modRawPct}%)`;
+  document.getElementById('modBar').style.width = `${Math.min(100, modRawPct)}%`;
+  document.getElementById('modDesc').textContent = val < beModVsD2C
+    ? `На чеке ниже ~${Math.round(beModVsD2C/1000)} тыс. ₽ фиксированный визит (18 000 ₽) делает модуль дороже D2C.`
+    : `Выше ~${Math.round(beModVsD2C/1000)} тыс. ₽ единый визит (замер + КГТ + монтаж) выигрывает по доле издержек и снимает риск стыков [H].`;
+
+  document.getElementById('simFormulaNote').innerHTML =
+    `<strong>Допущения иллюстративной модели [M/H]:</strong> МП = 42% (середина диапазона 40–48%); D2C = 2 500 ₽ + 24%; Модуль = 18 000 ₽ + 8%. ` +
+    `Расчётный порог, выше которого модуль дешевле D2C: <strong>${fmtRub(beModVsD2C)}</strong> (дешевле МП — от 53 тыс. ₽). ` +
+    `Процент в тексте показан без обрезки (шкала ограничена 100%). Базу площадки (40–48% цены товара) и базу проекта квартиры (~42%) складывать нельзя.`;
+}
+slider.addEventListener('input', updateSim);
+updateSim();
+
+// 7. Three Spaces
+const spacesContent = {
+  old: [
+    { num: "Пространство 1 · Базовый процесс", title: "Оквадрачивание и распад на SKU",
+      points: ["Девелопер строит и продаёт м², фиксируя выручку в день сделки.", "Внутри стен потребность распадается на десятки изолированных SKU.", "Ошибки стыковки, сроков и эксплуатации копятся на жителе."] },
+    { num: "Пространство 2 · Организация", title: "«Колодцы» и клиент-прораб",
+      points: ["Девелопера съедает банк; фабрика оптимизирует штуку; УК — формальный тариф.", "За целостную среду квартала и совместимость вещей не отвечает никто.", "Интегратором становится покупатель (65% в РФ делают ремонт сами [V])."] },
+    { num: "Пространство 3 · Принцип", title: "Экономика квадратного метра и штуки",
+      points: ["Финансы (ПФ/эскроу) и каталоги (ERP/PIM) привязаны к м² и SKU.", "Ускорение транзакции ИИ-агентом без смены принципа лишь умножает хаос."] }
+  ],
+  new: [
+    { num: "Пространство 1 · Базовый процесс", title: "«Микрокосм» и Модуль под сценарий",
+      points: ["На уровне квартала: 15-минутный ритм, 7 контуров сервисов и цифровая ОС (ODP / AEMS).", "На уровне квартиры: совместимый модуль («зона WFH», «White Box») с верификацией агентом.", "Доставка КГТ + монтаж за 1 визит и непрерывная эксплуатация среды."] },
+    { num: "Пространство 2 · Организация", title: "Девелопер-оператор + Интегратор",
+      points: ["Оператор связывает жителей, локальный бизнес (предзаказы) и работодателей МСБ (софинансирование) [H].", "Фабрики поставляют модули с машиночитаемым паспортом; МП — платёжный бэкенд."] },
+    { num: "Пространство 3 · Принцип", title: "Ответственность за качество жизни и целое",
+      points: ["Выручка идёт не только с продажи м², но с регулярных услуг, связей и программ развития [H].", "Риск замера, КГТ и эксплуатации заложен в модель и страхуется Оператором."] }
+  ]
+};
+function renderSpaces(mode) {
+  document.getElementById('spacesGrid').innerHTML = spacesContent[mode].map(s => `
+    <article class="card"><div class="kicker">${s.num}</div><h3>${s.title}</h3><ul class="list mt-12">${s.points.map(p => `<li>${p}</li>`).join('')}</ul></article>
+  `).join('');
+}
+renderSpaces('old');
+document.getElementById('btnOld').addEventListener('click', () => {
+  document.getElementById('btnOld').setAttribute('aria-pressed', 'true');
+  document.getElementById('btnNew').setAttribute('aria-pressed', 'false');
+  renderSpaces('old');
+});
+document.getElementById('btnNew').addEventListener('click', () => {
+  document.getElementById('btnNew').setAttribute('aria-pressed', 'true');
+  document.getElementById('btnOld').setAttribute('aria-pressed', 'false');
+  renderSpaces('new');
+});
+
+// 8. Scenarios
+const scenarios = [
+  { id: "capsule", name: "1. «Капсула площадки»", type: "Консолидация · 2026–2028",
+    winner: "Маркетплейсы (Ozon, WB, Яндекс Маркет) за счёт ПВЗ, финтеха и встроенных ИИ-ботов [S/M].",
+    truth: "Встроенные ассистенты растут (Яндекс Маркет 29.04.2025 [S]), внешний API не открыт.",
+    risk: "Регулирование и подзаконные акты 289-ФЗ (с 01.10.2026) [V].",
+    status: "Основная наблюдаемая игра (Ozon услуги +52%, WB >95 тыс. ПВЗ)." },
+  { id: "owner", name: "2. «Хозяин целого / Микрокосм»", type: "Захват вакуума · 2027–2030",
+    winner: "Девелопер-оператор квартала и интегратор пространства с гарантией стыков, монтажа и регулярных сервисов [H].",
+    truth: "Клиент и работодатели МСБ платят за снятие риска и сервисы среды; подтверждена экономика O&M.",
+    risk: "Кассовый разрыв сервиса (Made.com, Homepolish, Veev) и зависимость от одного спонсора [V/S].",
+    status: "Пустое место видно по всем источникам; мировые аналоги — Kashiwa-no-ha, Punggol ODP, Oppein." },
+  { id: "patterns", name: "3. «Открытая норма / ОС»", type: "Игра на стандарт · 2028–2032",
+    winner: "Создатель открытого стандарта совместимости (MCP/DPP для дома + Urban Open Platform / WoT для квартала) [H].",
+    truth: "3+ производителя/оператора принимают единый формат данных; валидирован пользовательский мандат.",
+    risk: "Стандарт перехватит и закроет внутри себя крупная экосистема.",
+    status: "В ЕС норму задаёт регулятор (DPP), в Сингапуре — государство (ODP), в РФ владельца нет." },
+  { id: "inertia", name: "4. «Инерция мелкого чека»", type: "Выживание · 2026–2030",
+    winner: "Дискаунтеры и площадки с ассортиментом до 15 тыс. ₽ [M].",
+    truth: "Бюджетный стресс сохраняет DIY 63–65% [V] и чеки ремонта до 100 тыс. ₽ (46% [S]).",
+    risk: "Сжатие маржи фабрик (падение прибыли Hoff в 9 раз [S]).",
+    status: "Конкурирующее объяснение мелкого чека." }
+];
+let activeSc = "owner";
+function renderScenarios() {
+  document.getElementById('scenarioNav').innerHTML = scenarios.map(s => `
+    <button type="button" class="sc-btn" data-sc="${s.id}" aria-pressed="${s.id === activeSc}">
+      <strong style="display:block;font-size:13.5px">${s.name}</strong>
+      <span class="mono sub">${s.type}</span>
+    </button>
+  `).join('');
+  const cur = scenarios.find(s => s.id === activeSc);
+  document.getElementById('scenarioDetail').innerHTML = `
+    <div class="kicker">${cur.type}</div>
+    <h3>${cur.name}</h3>
+    <p class="sub mb-12">${cur.status}</p>
+    <div class="grid g-3">
+      <div class="info-cell"><div class="lbl">Кто выигрывает</div>${cur.winner}</div>
+      <div class="info-cell"><div class="lbl">Что должно стать правдой</div>${cur.truth}</div>
+      <div class="info-cell"><div class="lbl">Структурный риск</div>${cur.risk}</div>
+    </div>
+  `;
+}
+renderScenarios();
+document.getElementById('scenarioNav').addEventListener('click', e => { const btn = e.target.closest('.sc-btn'); if (!btn) return; activeSc = btn.dataset.sc; renderScenarios(); });
+
+// 9. Public Traceable Sources Registry (no private NotebookLM IDs!)
+const rawSources = [
+  ["NYC.gov: FY25 Business Improvement District (BID) Trends Report (расходы $216,37 млн, 76 BIDs)", "ops", "https://www.nyc.gov/assets/sbs/downloads/pdf/neighborhoods/fy25-bid-trends-report.pdf"],
+  ["JTC Singapore: Punggol Digital District & Open Digital Platform (20 000+ сенсоров, цели 20–30% энергии)", "ops", "https://www.jtc.gov.sg/punggoldigitaldistrict/story-articles/punggol-digital-district-a-blueprint-for-sustainable-mixed-use-development"],
+  ["Mitsui Fudosan: Kashiwa-no-ha Smart City (273 га, AEMS −26% пика, LEED-ND Platinum)", "ops", "https://www.mitsuifudosan.co.jp/english/corporate/news/2024/1009/"],
+  ["GovTech Singapore: Building an Operating System for Punggol Digital District", "ops", "https://www.tech.gov.sg/technews/building-an-operating-system-for-punggol-digital-district/"],
+  ["Siemens Advanta / Microsoft: Siemensstadt Square, City Graph & Building X (W3C WoT / OPC UA)", "ops", "https://www.siemens-advanta.com/services/offers/city-graph"],
+  ["MDPI: Introducing the 15-Minute City (Carlos Moreno) & Limitations", "ops", "https://www.mdpi.com/2624-6511/4/1/6"],
+  ["Urban Open Platform for Borderless Smart Cities (Ralf-Martin Soe, data mesh)", "ops", "https://www.mdpi.com/2624-6511/4/1/6"],
+  ["American Planning Association / NIUA: Value Capture Finance & TIF", "ops", "https://www.planning.org/"],
+  ["Grand View Research: Smart City Platforms Market ($65B → $337B к 2033)", "ops", "https://www.grandviewresearch.com/"],
+  ["Strelka KB & Пленар М3 П34 (26.11.2026): Геометрия 15-минутного квартала и модель «Микрокосм»", "ops", ""],
+  ["Банк России: Обзор проектного финансирования IV кв. 2025 (ПФ 10,2 трлн ₽, эскроу 69%)", "dev", "https://cbr.ru/banking_sector/equity_const_financing/"],
+  ["Совет Федерации / ДОМ.РФ (март 2026): КРТ — 1315 территорий в 81 субъекте, 210 млн м²", "dev", ""],
+  ["NREL / U.S. DOE: Modular & Industrialized Construction (−20…−50% срок, +20% $/ft² в 1-й серии)", "dev", "https://www.energy.gov/"],
+  ["С. Чернышёв: Письма о техноэкономике №1–9 и книга «Иное» (платформы клиринга)", "dev", ""],
+  ["Elinor Ostrom: Governing the Commons / Земельные трасты CLT и кооперативы Цюриха (Kalkbreite)", "dev", ""],
+  ["Henri Lefebvre, Pierre Bourdieu, Hernando de Soto — Манифест спатиализаторов (Constructed)", "dev", ""],
+  ["Luís Bettencourt & Michael Batty (Urban Scaling); Edward Glaeser & Richard Florida (Wharton Index)", "dev", ""],
+  ["Jeremy Rifkin: Zero Marginal Cost Society / Энергетический интернет", "dev", ""],
+  ["КонсультантПлюс: Федеральный закон № 289-ФЗ о платформенной экономике (вступает с 01.10.2026)", "russia", "https://www.consultant.ru/document/cons_doc_LAW_511088/"],
+  ["ВЦИОМ (2024): «С ремонтом по жизни» (65% планирующих ремонт делают сами)", "russia", ""],
+  ["Росстат (Жилищное хозяйство 2025): 92,7% фонда в собственности граждан · ДОМ.РФ: аренда 5,1 → 5,8 млн семей", "russia", ""],
+  ["OpenAI Developers: Agentic Commerce & Checkout Guides (актуальный статус checkout)", "agentic", "https://developers.openai.com/commerce/guides/build-a-plugin"],
+  ["Google Cloud / Shopify: Universal Commerce Protocol (UCP) & Agent Payments Protocol (AP2)", "agentic", "https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol"],
+  ["McKinsey: The Agentic Commerce Opportunity · Visa Intelligent Commerce (VIC)", "agentic", "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-agentic-commerce-opportunity-how-ai-agents-are-ushering-in-a-new-era-for-consumers-and-merchants"],
+  ["Harvard JCHS: Improving America's Housing 2025, LIRA & Shift from DIY (15,9%)", "housing", "https://www.jchs.harvard.edu/"],
+  ["European Commission: ESPR (EU) 2024/1781, Digital Product Passport & Right to Repair (EU) 2024/1799", "housing", "https://commission.europa.eu/"],
+  ["Ingka Group (IKEA): Life at Home Reports 2023 & 2024 (36% без радости дома)", "housing", ""],
+  ["WELL Standard v2 / CIE S 026 (≥250 лк melanopic EDI) · CSA Matter (7 100+ устройств)", "housing", ""],
+  ["Bill Gates, Sam Altman, Ben Thompson, Carlota Perez, Doc Searls, Kevin Kelly, Stewart Brand, Christopher Alexander, Alvin Toffler", "visionaries", ""]
+];
+const catNames = { ops: "Квартал / FM", dev: "Девелопмент", visionaries: "Визионеры", agentic: "Агенты", housing: "Жильё", russia: "РФ" };
+let srcCat = 'all', srcQuery = '';
+function renderSources() {
+  const q = srcQuery.trim().toLowerCase();
+  const filtered = rawSources.filter(([title, cat]) =>
+    (srcCat === 'all' || cat === srcCat) && (!q || title.toLowerCase().includes(q) || catNames[cat].toLowerCase().includes(q))
+  );
+  document.getElementById('srcCount').textContent = `Показано: ${filtered.length} из ${rawSources.length} опорных блоков (в четырёх корпусах 331 позиция, уникальность не проверена)`;
+  document.getElementById('sourcesList').innerHTML = filtered.map(([title, cat, url]) => `
+    <div class="card" style="padding:12px">
+      <div class="kicker" style="margin-bottom:4px">${catNames[cat]}</div>
+      <div style="font-size:12.5px;line-height:1.45">${url ? `<a href="${url}" target="_blank" rel="noopener">${title} ↗</a>` : title}</div>
+    </div>
+  `).join('');
+}
+renderSources();
+document.getElementById('srcSearch').addEventListener('input', e => { srcQuery = e.target.value; renderSources(); });
+document.getElementById('srcFilters').addEventListener('click', e => {
+  const btn = e.target.closest('.f-btn');
+  if (!btn) return;
+  document.querySelectorAll('#srcFilters .f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  srcCat = btn.dataset.scat;
+  renderSources();
+});
+</script>
+</body>
+</html>
