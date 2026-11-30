@@ -2965,10 +2965,11 @@
       <div class="footer-meta">
         <div>Ноябрь 2026 · <a href="https://vates.one" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Vates Atlas</a> · Спецпроект «Последний метр у дома»</div>
         <div style="margin-top:6px;font-size:0.78rem;color:var(--text-muted);line-height:1.5">
-          ИП Камынин Павел Викторович · ИНН 623007842385 · ОГРНИП 319500700002717 · <a href="mailto:pavel@vates.one" style="color:inherit">pavel@vates.one</a><br>
-          <a href="offer.html" target="_blank" rel="noopener noreferrer" style="color:inherit">Публичная оферта</a> ·
-          <a href="privacy.html" target="_blank" rel="noopener noreferrer" style="color:inherit">Политика конфиденциальности (152-ФЗ)</a> ·
-          <a href="consent.html" target="_blank" rel="noopener noreferrer" style="color:inherit">Согласие на обработку ПДн</a>
+          <div>ИП Камынин Павел Викторович · ИНН 623007842385 · ОГРНИП 319500700002717 · <a href="mailto:pavel@vates.one" style="color:inherit">pavel@vates.one</a></div>
+          <div>
+            <span id="footer-offer-wrap"><a href="offer.html" target="_blank" rel="noopener noreferrer" style="color:inherit">Публичная оферта</a> · </span><a href="privacy.html" target="_blank" rel="noopener noreferrer" style="color:inherit">Политика конфиденциальности (152-ФЗ)</a> ·
+            <a href="consent.html" target="_blank" rel="noopener noreferrer" style="color:inherit">Согласие на обработку ПДн</a>
+          </div>
         </div>
       </div>
     </div>
@@ -3670,6 +3671,8 @@
         }
         if (isPracticumRoute) {
           applyPracticumFormMode(false);
+          var footerOffer = document.getElementById('footer-offer-wrap');
+          if (footerOffer) footerOffer.hidden = true;
         }
         var initial = urlCode || saved;
         if (initial) {
