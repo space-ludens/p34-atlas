@@ -355,6 +355,63 @@
     .row-item { padding: 10px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 140px 1fr; gap: 12px; font-size: 13.5px; }
     .row-item:last-child { border-bottom: none; }
     @media (max-width: 600px) { .row-item { grid-template-columns: 1fr; gap: 4px; } }
+
+    /* Floating Notebook Chat Drawer */
+    .chat-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 90;
+      background: var(--primary); color: var(--primary-fg);
+      border: none; border-radius: 999px; padding: 12px 18px; min-height: 48px;
+      font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .chat-fab:hover { filter: brightness(1.08); }
+    .chat-drawer {
+      position: fixed; right: 18px; bottom: 76px; z-index: 95;
+      width: min(430px, calc(100vw - 24px)); max-height: min(640px, calc(100vh - 104px));
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .chat-drawer.open { display: flex; }
+    .chat-hdr {
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      background: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .chat-body {
+      padding: 12px 14px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px;
+      font-size: 13.5px;
+    }
+    .msg { padding: 10px 12px; border-radius: 12px; line-height: 1.48; max-width: 92%; }
+    .msg.bot { background: var(--bg); border: 1px solid var(--border); align-self: flex-start; }
+    .msg.user { background: var(--primary); color: var(--primary-fg); align-self: flex-end; }
+    .chat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+    .chat-chip {
+      font-size: 12px; padding: 6px 10px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--ink);
+      min-height: 32px;
+    }
+    .chat-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chat-form {
+      padding: 10px 12px; border-top: 1px solid var(--border); background: var(--bg);
+      display: flex; gap: 8px; align-items: center;
+    }
+    .chat-input {
+      flex: 1; min-height: 40px; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: var(--ink); font-size: 13.5px;
+    }
+    .chat-send {
+      min-height: 40px; padding: 0 14px; border-radius: 10px; border: none;
+      background: var(--primary); color: var(--primary-fg); font-weight: 700; font-size: 13px;
+    }
+    .chat-nlm-bar {
+      padding: 8px 14px; border-top: 1px solid var(--border);
+      background: var(--primary-soft); font-size: 11.5px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    @media (max-width: 520px) {
+      .chat-drawer { right: 12px; left: 12px; width: auto; bottom: 72px; }
+      .chat-fab { right: 12px; bottom: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -369,6 +426,7 @@
       <a href="#visionaries">22 визионера</a>
       <a href="#development">Девелопмент</a>
       <a href="#mikrokosm" class="nav-hi">Квартал «Микрокосм»</a>
+      <a href="#weakties" class="nav-hi">Слабые связи &amp; FOMO</a>
       <a href="#layers">Слои Брэнда</a>
       <a href="#trends">Тренды</a>
       <a href="#economics">Экономика</a>
@@ -680,6 +738,62 @@
     </div>
   </section>
 
+  <!-- SECTION 3B: WEAK SOCIAL TIES & FOMO FOR SMBs -->
+  <section id="weakties">
+    <div class="kicker" style="color:var(--error)">03б · Экономика слабых связей и FOMO для МСБ (104 источника блокнота)</div>
+    <h2>Почему слабые связи — это реальные миллиарды, и кто уже забирает рынок у дома</h2>
+    <p class="lead">
+      Слабые социальные связи — не социологическая абстракция, а измеримый драйвер денежных потоков.
+      Технологические экосистемы в мире и в РФ уже строят «цифровой шлагбаум» между жителем и локальным бизнесом.
+    </p>
+
+    <div class="grid g-4 mb-12">
+      <div class="card t-primary">
+        <div class="kicker">LinkedIn / MIT (Science, 2022)</div>
+        <div class="kpi-val primary">600 000</div>
+        <div class="sub mt-12">Новых рабочих мест в A/B-тесте на 20 млн чел.: оптимум — умеренно слабые связи (~10 общих знакомых) <span class="badge b-S">S</span></div>
+      </div>
+      <div class="card t-success">
+        <div class="kicker success">Harvard / Chetty (Nature, 2022)</div>
+        <div class="kpi-val success">+20% дохода</div>
+        <div class="sub mt-12">72,2 млн чел., 21 млрд связей: только межклассовая связность (bridging ties) даёт мобильность <span class="badge b-S">S</span></div>
+      </div>
+      <div class="card t-warning">
+        <div class="kicker" style="color:var(--warning)">Nextdoor (FY2025)</div>
+        <div class="kpi-val">$257,6 млн</div>
+        <div class="sub mt-12">100+ млн верифицированных соседей; ~30% контента — рекомендации МСБ, ~50% выручки — реклама МСБ <span class="badge b-S">S</span></div>
+      </div>
+      <div class="card t-error">
+        <div class="kicker" style="color:var(--error)">Kakao &amp; Karrot (Корея)</div>
+        <div class="kpi-val error">$7,5–8 млрд</div>
+        <div class="sub mt-12">Годовой GMV Kakao Commerce (OPM &gt;30%); Karrot — №2 Shopping-апп (~18–20 млн MAU) строго по району <span class="badge b-S">S</span></div>
+      </div>
+    </div>
+
+    <div class="grid g-2 mb-12">
+      <article class="card l-error">
+        <div class="kicker" style="color:var(--error)">Кто уже захватывает «последний метр» у дома (Мир и РФ)</div>
+        <ul class="list">
+          <li><strong>Amazon (Ring + Sidewalk + Key):</strong> сделка &gt;$1 млрд; жители сами покупают камеры и делятся Wi-Fi для районной сети → доставка Amazon Key прямо в прихожую <span class="badge b-S">S</span>.</li>
+          <li><strong>Nextdoor Opportunity Alerts:</strong> алгоритм в реальном времени перехватывает запрос соседа (ремонт, уборка, авто) и продаёт этот лид локальному МСБ <span class="badge b-S">S</span>.</li>
+          <li><strong>«Самолет Плюс» («Плюс», РФ):</strong> выручка выросла в <strong>6,7× до 7,9 млрд ₽</strong> (2024, упр.), 185,9 тыс. сделок, 75% в Rerooms — сервисы полного цикла вокруг м² <span class="badge b-E">E</span>.</li>
+          <li><strong>«СберСити» (РФ):</strong> 15-минутный умный город на 65 тыс. жителей и 70 тыс. рабочих мест, умный дом в каждой квартире, собственная УК <span class="badge b-E">E</span>.</li>
+          <li><strong>«Яндекс Лавка» и «Авито Услуги» (РФ):</strong> выручка Лавки <strong>157 млрд ₽</strong> (2025, +45% GTV); выручка Авито +26% (2025) — аукционная монетизация локального спроса <span class="badge b-S">S</span>.</li>
+        </ul>
+      </article>
+
+      <article class="card l-primary">
+        <div class="kicker">Самоопределение МСБ: развилка прямо сейчас (FOMO)</div>
+        <ul class="list">
+          <li><strong>«Цифровой шлагбаум» перед двором:</strong> 97% покупателей опираются на отзывы, но 59% сталкивались с фейками → спрос уходит в верифицированные соседские контуры <span class="badge b-S">S</span>.</li>
+          <li><strong>Бесплатное сарафанное радио → платная рента:</strong> не владея отношениями в графе района, бизнес выкупает клиентов своего же двора по растущим ставкам CPA/CPC.</li>
+          <li><strong>Главное преимущество МСБ — офлайн-доверие:</strong> в опросе Freeman (2024) <strong>80%</strong> называют личные встречи самым надёжным источником информации (то, что ИИ и алгоритмы не умеют подделать) <span class="badge b-S">S</span>.</li>
+          <li><strong>Вопрос самоопределения:</strong> вы строите собственную долю в локальной сети доверия и кооперации квартала — или через 3–5 лет становитесь безымянным субподрядчиком Big Tech?</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
   <!-- SECTION 4: SHEARING LAYERS -->
   <section id="layers">
     <div class="kicker">04 · Связка трёх контуров (Стюарт Брэнд)</div>
@@ -863,6 +977,46 @@
     <div>Сверки: Ozon 615,7 млрд ₽ — общая выручка (+45%), услуги +52% <span class="badge b-S">S</span> · Аренда РФ 5,1 → 5,8 млн семей <span class="badge b-E">E</span>.</div>
   </div>
 </footer>
+
+<!-- Floating Chat Button & Drawer -->
+<button type="button" class="chat-fab" id="chatToggle" aria-expanded="false" aria-controls="chatDrawer">
+  <span>💬</span><span>Чат с Notebook</span>
+</button>
+
+<aside class="chat-drawer" id="chatDrawer" aria-label="Чат с базой Атласа и NotebookLM">
+  <div class="chat-hdr">
+    <div>
+      <strong style="display:block;font-size:14px">Чат с базой Атласа и Notebook</strong>
+      <span class="sub" style="font-size:11.5px">Мгновенные ответы по 104 источникам (без VPN) + выход в NotebookLM</span>
+    </div>
+    <button type="button" id="chatClose" aria-label="Закрыть чат" style="background:transparent;border:1px solid var(--border);border-radius:8px;min-width:34px;min-height:34px;font-size:15px">✕</button>
+  </div>
+
+  <div class="chat-body" id="chatMessages" aria-live="polite">
+    <div class="msg bot">
+      Привет! Я отвечаю по базе Атласа и блокнота «Микрокосм» (104 источника: слабые связи, Nextdoor/Kakao/Amazon, СберСити/Самолет Плюс/Лавка, 22 визионера, экономика стыков).<br><br>
+      Задайте вопрос ниже или нажмите на готовый запрос. Для глубокого диалога с первоисточниками можно открыть публичный NotebookLM по кнопке внизу.
+    </div>
+  </div>
+
+  <div class="chat-chips" id="chatChips">
+    <button type="button" class="chat-chip" data-q="Зачем МСБ слабые социальные связи? Какие реальные деньги?">Слабые связи и деньги</button>
+    <button type="button" class="chat-chip" data-q="Кто из техно-экосистем уже идёт в кварталы в РФ и мире?">Кто уже захватывает рынок?</button>
+    <button type="button" class="chat-chip" data-q="Почему прямой D2C проигрывает маркетплейсу на мебели?">Почему D2C проигрывает?</button>
+    <button type="button" class="chat-chip" data-q="В чём главные риски модели Микрокосм?">Риски «Микрокосма»</button>
+  </div>
+
+  <form class="chat-form" id="chatForm">
+    <label for="chatInput" class="sr-only">Ваш вопрос к Notebook</label>
+    <input type="text" id="chatInput" class="chat-input" placeholder="Спросите про слабые связи, Nextdoor, КРТ, визионеров..." autocomplete="off">
+    <button type="submit" class="chat-send">→</button>
+  </form>
+
+  <div class="chat-nlm-bar">
+    <span>Полный чат (104 ист., Public · нужен Google + VPN из РФ):</span>
+    <a href="https://notebooklm.google.com/notebook/02e36038-3a4e-490c-98c6-dd3cfe4cdeb2" target="_blank" rel="noopener" style="font-weight:700;white-space:nowrap">Открыть NotebookLM ↗</a>
+  </div>
+</aside>
 
 <script>
 // Theme toggle
@@ -1412,6 +1566,107 @@ document.getElementById('srcFilters').addEventListener('click', e => {
   btn.classList.add('active');
   srcCat = btn.dataset.scat;
   renderSources();
+});
+
+// 10. Interactive Chat Assistant (local grounded KB + NotebookLM bridge)
+const chatToggle = document.getElementById('chatToggle');
+const chatDrawer = document.getElementById('chatDrawer');
+const chatClose = document.getElementById('chatClose');
+const chatMessages = document.getElementById('chatMessages');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+
+function setChatOpen(open) {
+  chatDrawer.classList.toggle('open', open);
+  chatToggle.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(() => chatInput.focus(), 60);
+}
+chatToggle.addEventListener('click', () => setChatOpen(!chatDrawer.classList.contains('open')));
+chatClose.addEventListener('click', () => setChatOpen(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && chatDrawer.classList.contains('open')) setChatOpen(false); });
+
+const chatKB = [
+  {
+    keys: ["слаб", "связ", "грановеттер", "четти", "science", "nature", "linkedin", "мобильност", "fomo", "мсб", "деньги"],
+    title: "Экономика слабых связей и FOMO для МСБ",
+    body: "• <strong>LinkedIn / MIT (Science, 2022) [S]:</strong> 20+ млн чел., 2 млрд связей, 600 000 рабочих мест — оптимум дают умеренно слабые связи (~10 общих знакомых).<br>• <strong>Harvard / Радж Четти (Nature, 2022) [S]:</strong> 72,2 млн чел., 21 млрд связей — только межклассовая связность (bridging ties) даёт +20% дохода.<br>• <strong>FOMO для МСБ:</strong> 97% опираются на отзывы, 59% видели фейки → спрос уходит в верифицированные соседские графы. Офлайн-доверие (80%, Freeman 2024) — последнее преимущество МСБ против алгоритмов Big Tech."
+  },
+  {
+    keys: ["экосистем", "big tech", "amazon", "ring", "nextdoor", "kakao", "karrot", "сберсити", "самолет", "лавка", "авито", "захват", "конкурент"],
+    title: "Кто из техно-экосистем уже забирает рынок у дома",
+    body: "• <strong>Nextdoor (FY2025) [S]:</strong> 100+ млн верифицированных соседей, выручка $257,6 млн, ~30% контента — рекомендации МСБ; сервис <em>Opportunity Alerts</em> уже продаёт запросы соседей на аукционе.<br>• <strong>Kakao &amp; Karrot (Корея) [S]:</strong> $7,5–8 млрд GMV/год, OPM &gt;30%, <em>Kakao Makers</em> &gt;1 трлн вон; Karrot — ~18–20 млн MAU строго по району.<br>• <strong>Amazon [S]:</strong> Ring (&gt;$1 млрд) + районная Wi-Fi сеть Sidewalk + доставка в прихожую Amazon Key.<br>• <strong>В РФ прямо сейчас [E/S]:</strong> «Самолет Плюс» (7,9 млрд ₽, ×6,7, 75% в Rerooms), «СберСити» (65 тыс. жителей, 70 тыс. мест), «Яндекс Лавка» (157 млрд ₽, +45% GTV), «Авито Услуги» (+26% выручка Авито)."
+  },
+  {
+    keys: ["микрокосм", "квартал", "эксплуатац", "kashiwa", "punggol", "bid", "siemens", "риск", "o&m", "плательщик"],
+    title: "Модель «Микрокосм», эталоны и риски",
+    body: "• <strong>Суть (пленар М3) [H]:</strong> 15-минутный квартал (14–55 га), 7 контуров сервисов, 3 слоя выручки (жильё → комиссия с услуг квартала → программы развития), софинансирование работодателями МСБ.<br>• <strong>Мировые эталоны:</strong> Kashiwa-no-ha (273 га, AEMS −26% пика энергии [S]), Punggol ODP (20 000+ сенсоров, цель −20…−30% энергии [E]), NYC BIDs (76 операторов, расходы $216,37 млн [V]).<br>• <strong>Главные риски:</strong> не посчитана экономика O&amp;M цифровой ОС [H], не назван плательщик и SLA, риск вендор-локина, приватности OT/BMS и зависимости от одного якорного инвестора."
+  },
+  {
+    keys: ["d2c", "маркетплейс", "кгт", "логистик", "ozon", "wb", "калькулятор", "стык", "diy", "ремонт", "порог"],
+    title: "Почему прямой D2C проигрывает площадке на мебели",
+    body: "• <strong>Барьер КГТ [M]:</strong> прямая доставка крупногабарита через ТК и возвраты съедают 20–30% цены (в модели 2 500 ₽ + 24%), перекрывая экономию на комиссии МП (13–19%).<br>• <strong>Российский парадокс:</strong> в США DIY упал до 15,9% [M], а в РФ 65% делают ремонт сами [V] — пустое место «гаранта целого» в РФ шире.<br>• <strong>Порог модуля:</strong> в иллюстративной модели модуль «замер + КГТ + монтаж за 1 визит» (18 000 ₽ + 8%) обходит D2C выше ~97 тыс. ₽ (и МП выше ~53 тыс. ₽) [M/H]."
+  },
+  {
+    keys: ["девелопмент", "крт", "эскроу", "ипотек", "образ", "2035", "2050", "кооператив", "clt", "черныш", "лефевр", "остром", "модул"],
+    title: "Девелопмент 2035–2050: 3 образа будущего",
+    body: "• <strong>Сжатие старой модели [V]:</strong> портфель ПФ 10,2 трлн ₽, эскроу 69% (ЦБ РФ); при росте ставки с 6% до 18% доступная ипотека падает на 54% (13,96 → 6,48 млн ₽).<br>• <strong>Образ A:</strong> КРТ (1315 территорий, 210 млн м² [V]) + заводской модуль (DOE: сроки −20…−50%, но +20% $/ft² в 1-й серии [V]).<br>• <strong>Образ B:</strong> земельные трасты CLT (~99 лет) и кооперативы Цюриха (цель 33% к 2050 [V], Остром).<br>• <strong>Образ C:</strong> техноэкономический клиринг и соинвестирование (Чернышёв [M/H])."
+  },
+  {
+    keys: ["визионер", "морено", "джекобс", "гейл", "брэнд", "александер", "гейтс", "альтман", "томпсон", "перес", "сёрлз"],
+    title: "22 визионера: 3 лагеря",
+    body: "• <strong>Девелопмент и квартал (13):</strong> Лефевр, Бурдьё, де Сото, Остром, Чернышёв, Рифкин, Беттенкур/Бэтти, Глейзер/Флорида + Морено (15-мин город), Джекобс (retail mix), Гейл, Хегерстранд, Соэ (Urban Open Platform).<br>• <strong>Архитектура дома (3):</strong> Брэнд (5 слоёв здания), Александер (паттерны), Тоффлер (просьюмер).<br>• <strong>Агент vs Платформа (6):</strong> Гейтс, Сёрлз, Келли (агент клиента) против Томпсона, Альтмана, Перес (власть агрегатора и физики)."
+  },
+  {
+    keys: ["289", "закон", "протокол", "mcp", "ucp", "acp", "ap2", "openai", "checkout", "платеж", "мандат"],
+    title: "Протоколы агентной коммерции и 289-ФЗ",
+    body: "• <strong>Мировые протоколы:</strong> MCP (Anthropic — доступ к каталогам), UCP/AP2 (Google/Shopify), VIC (Visa), OpenAI Commerce (checkout развивается, доступность зависит от региона и продавца [V]).<br>• <strong>РФ:</strong> 289-ФЗ вступает в силу 01.10.2026 — прямой обязанности открыть внешний API не установлено [V]; схема делегированного платежа и пользовательского мандата в РФ не валидирована [H]."
+  }
+];
+
+function addMsg(html, who) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  div.innerHTML = html;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function answerQuery(rawQ) {
+  const q = rawQ.trim();
+  if (!q) return;
+  const safeQ = q.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+  addMsg(safeQ, 'user');
+
+  const ql = q.toLowerCase();
+  const scored = chatKB.map(item => {
+    let score = 0;
+    item.keys.forEach(k => { if (ql.includes(k)) score += 2; });
+    return { item, score };
+  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+  if (scored.length > 0) {
+    const top = scored.slice(0, 2).map(x => `<div style="margin-bottom:8px"><strong>${x.item.title}</strong><br>${x.item.body}</div>`).join('');
+    addMsg(top + `<div class="sub" style="font-size:11.5px;margin-top:6px">Хотите задать этот же вопрос всем 104 первоисточникам вживую? <a href="https://notebooklm.google.com/notebook/02e36038-3a4e-490c-98c6-dd3cfe4cdeb2" target="_blank" rel="noopener">Открыть NotebookLM ↗</a></div>`, 'bot');
+  } else {
+    addMsg(
+      `По запросу «${safeQ}» точного совпадения в короткой базе чата нет.<br><br>` +
+      `Попробуйте уточнить ключевое слово (<em>слабые связи, Nextdoor, Kakao, СберСити, Самолет Плюс, Микрокосм, Kashiwa, Punggol, КРТ, D2C, 289-ФЗ, визионеры</em>) или задайте этот вопрос напрямую в полном блокноте (104 источника): ` +
+      `<a href="https://notebooklm.google.com/notebook/02e36038-3a4e-490c-98c6-dd3cfe4cdeb2" target="_blank" rel="noopener"><strong>Открыть NotebookLM ↗</strong></a>`,
+      'bot'
+    );
+  }
+}
+
+chatForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const q = chatInput.value;
+  chatInput.value = '';
+  answerQuery(q);
+});
+document.getElementById('chatChips').addEventListener('click', e => {
+  const chip = e.target.closest('.chat-chip');
+  if (!chip) return;
+  answerQuery(chip.dataset.q);
 });
 </script>
 </body>
