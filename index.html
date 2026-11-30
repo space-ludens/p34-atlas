@@ -2990,7 +2990,7 @@
 
     <div class="chat-status-bar" id="chat-status-bar">
       <span id="chat-quota-text">Бесплатно: до 5 живых вопросов в день</span>
-      <button type="button" class="chat-upgrade-btn" id="chat-upgrade-btn">Расширенный доступ · 500 ₽</button>
+      <button type="button" class="chat-upgrade-btn" id="chat-upgrade-btn" hidden>Расширенный доступ · 500 ₽</button>
     </div>
 
     <div class="chat-body" id="chat-messages" aria-live="polite">
@@ -3554,7 +3554,11 @@
       var codeForm = document.getElementById('chat-code-form');
       var codeInput = document.getElementById('chat-code-input');
 
-      var isPracticumRoute = /^\/p34(\/|$)/i.test(window.location.pathname || '');
+      var isPracticumRoute = (
+        /^\/p34(-atlas)?(\/|$)/i.test(window.location.pathname || '') ||
+        window.location.hostname === 'space-ludens.github.io' ||
+        window.location.protocol === 'file:'
+      );
 
       function applyPracticumFormMode(isOverflow) {
         leadSource = isOverflow ? 'practicum_overflow' : 'practicum_access';
@@ -3656,14 +3660,17 @@
           var params = new URLSearchParams(window.location.search);
           urlCode = params.get('code') || '';
         } catch (e) {}
-        if (!urlCode && /^\/p34(\/|$)/i.test(window.location.pathname || '')) {
-          urlCode = 'P34-PRACTICUM';
-        }
-        if (urlCode.toUpperCase() === 'P34-PRACTICUM' && upgradeBtn) {
-          upgradeBtn.hidden = true;
-        }
         var saved = '';
         try { saved = localStorage.getItem('p34-atlas-code') || ''; } catch (e) {}
+        if (urlCode.toUpperCase() === 'P34-PRACTICUM' || saved.toUpperCase() === 'P34-PRACTICUM') {
+          isPracticumRoute = true;
+        }
+        if (!urlCode && isPracticumRoute) {
+          urlCode = 'P34-PRACTICUM';
+        }
+        if (isPracticumRoute) {
+          applyPracticumFormMode(false);
+        }
         var initial = urlCode || saved;
         if (initial) {
           activateCode(initial, true);
@@ -3725,10 +3732,14 @@
           var mktOk = consentMkt ? consentMkt.checked : false;
           if (contact.length < 3) return;
           if (!pdnOk) {
-            leadStatus.textContent = 'Поставьте галочку согласия на обработку ПДн (152-ФЗ) и принятия оферты.';
+            leadStatus.textContent = isPracticumRoute
+              ? 'Поставьте галочку согласия на обработку ПДн (152-ФЗ).'
+              : 'Поставьте галочку согласия на обработку ПДн (152-ФЗ) и принятия оферты.';
             return;
           }
-          leadStatus.textContent = 'Оформляем заявку и готовим переход к оплате…';
+          leadStatus.textContent = isPracticumRoute
+            ? 'Отправляем заявку…'
+            : 'Оформляем заявку и готовим переход к оплате…';
           fetch(CHAT_API_BASE + '/lead', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
