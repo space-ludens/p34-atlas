@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Последний метр у дома: где остаётся маржа малого и среднего бизнеса</title>
   <meta name="description" content="Почему рынок вокруг жилья перестраивается, как экосистемы строят цифровой шлагбаум у порога и при каком чеке модель «под ключ» обходит маркетплейс. Разбор на цифрах за 7 минут.">
-  <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://space-ludens.github.io/p34-atlas/">
   <meta property="og:title" content="Последний метр у дома: где остаётся маржа МСБ">
   <meta property="og:description" content="Разбор на цифрах за 7 минут: комиссии 40–48%, гипотеза слабых связей, мировые и российские экосистемы у дома, калькулятор канала и быстрая развилка.">
+  <meta property="og:image" content="https://space-ludens.github.io/p34-atlas/assets/hero-district.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://space-ludens.github.io/p34-atlas/assets/hero-district.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B5E63'/%3E%3Cpath d='M8 22V13.5L16 8l8 5.5V22h-5.5v-5.5h-5V22H8z' fill='%23FAF8F4'/%3E%3C/svg%3E">
   <script>
     (function () {
@@ -2026,6 +2028,218 @@
         padding: 6px 7px;
       }
     }
+
+    /* ================================================================
+       APPLE EDITORIAL DESIGN LAYER (Keynote / Apple.com aesthetic)
+       ================================================================ */
+    :root {
+      --bg-page: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EAEAEF;
+      --text-primary: #1D1D1F;
+      --text-secondary: #515154;
+      --text-muted: #6E6E73;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #0071E3;
+      --accent-soft: rgba(0, 113, 227, 0.10);
+      --tension: #C93B2B;
+      --tension-soft: rgba(201, 59, 43, 0.09);
+      --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.045), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-float: 0 18px 48px rgba(0, 0, 0, 0.14);
+      --header-bg: rgba(245, 245, 247, 0.78);
+      --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-page: #000000;
+        --bg-surface: #1C1C1E;
+        --bg-subtle: #2C2C2E;
+        --text-primary: #F5F5F7;
+        --text-secondary: #A1A1A6;
+        --text-muted: #86868B;
+        --border: rgba(255, 255, 255, 0.10);
+        --accent: #2997FF;
+        --accent-soft: rgba(41, 151, 255, 0.16);
+        --tension: #FF6961;
+        --tension-soft: rgba(255, 105, 97, 0.16);
+        --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
+        --shadow-float: 0 20px 56px rgba(0, 0, 0, 0.65);
+        --header-bg: rgba(0, 0, 0, 0.72);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #000000;
+      --bg-surface: #1C1C1E;
+      --bg-subtle: #2C2C2E;
+      --text-primary: #F5F5F7;
+      --text-secondary: #A1A1A6;
+      --text-muted: #86868B;
+      --border: rgba(255, 255, 255, 0.10);
+      --accent: #2997FF;
+      --accent-soft: rgba(41, 151, 255, 0.16);
+      --tension: #FF6961;
+      --tension-soft: rgba(255, 105, 97, 0.16);
+      --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
+      --shadow-float: 0 20px 56px rgba(0, 0, 0, 0.65);
+      --header-bg: rgba(0, 0, 0, 0.72);
+    }
+
+    body {
+      letter-spacing: -0.011em;
+    }
+
+    .site-header {
+      background: var(--header-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-section h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+      line-height: 1.07;
+      letter-spacing: -0.036em;
+    }
+
+    .act-section h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      line-height: 1.12;
+      letter-spacing: -0.032em;
+    }
+
+    .kicker {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .card,
+    .basis-open,
+    .calc-panel,
+    .diag-card,
+    .deep-dive,
+    .insight-box,
+    .chat-banner {
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    .big-kpi {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+    }
+
+    .segmented {
+      border-radius: 999px;
+      padding: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .segment-btn {
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .chat-fab,
+    .chat-banner button,
+    .chat-paywall button.primary-pay {
+      border-radius: 999px;
+    }
+
+    .chat-dialog {
+      border-radius: 24px;
+      box-shadow: var(--shadow-float);
+    }
+
+    /* Apple Editorial Visual Showcase Figures */
+    .apple-media {
+      margin: 28px 0 32px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .apple-media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+
+    .apple-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .apple-media:hover img {
+      transform: scale(1.018);
+    }
+
+    .apple-media figcaption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 10px 4px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .apple-media figcaption strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .apple-media-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .apple-media {
+        margin: 20px 0 24px;
+        padding: 8px;
+        border-radius: 18px;
+      }
+      .apple-media-frame {
+        border-radius: 12px;
+      }
+      .apple-media figcaption {
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px 6px 2px;
+      }
+    }
   </style>
 </head>
 <body id="top">
@@ -2074,6 +2288,16 @@
       </div>
 
       <div class="wide">
+        <figure class="apple-media">
+          <div class="apple-media-frame">
+            <img src="https://space-ludens.github.io/p34-atlas/assets/hero-district.jpg" alt="Современный 15-минутный жилой квартал: первые этажи с сервисами, зелёный двор и локальная экономика в пешей доступности" width="1400" height="788" fetchpriority="high">
+          </div>
+          <figcaption>
+            <span><strong>Новая география спроса.</strong> Повседневная выручка смещается с витрин дальних ТЦ и маркетплейсов в радиус 15 минут пешком от подъезда.</span>
+            <span class="apple-media-tag">15-минутный квартал</span>
+          </figcaption>
+        </figure>
+
         <div class="basis-open" aria-labelledby="basis-open-title">
           <div class="basis-open-head">
             <h2 class="basis-open-title" id="basis-open-title">Что переработано для этого разбора (выжимка вместо десятков отчётов)</h2>
@@ -2182,6 +2406,16 @@
       </div>
 
       <div class="wide">
+        <figure class="apple-media">
+          <div class="apple-media-frame">
+            <img src="https://space-ludens.github.io/p34-atlas/assets/weak-ties.jpg" alt="Визуализация слабых социальных связей внутри городского квартала: мосты между соседями и локальными бизнесами" width="1400" height="788" loading="lazy">
+          </div>
+          <figcaption>
+            <span><strong>Архитектура слабых связей.</strong> Доверие в районе работает не через закрытые клубы, а через короткие мосты между разными группами соседей.</span>
+            <span class="apple-media-tag">Science · Nature</span>
+          </figcaption>
+        </figure>
+
         <div class="grid-2">
           <article class="card">
             <div class="card-tag">LinkedIn и MIT · Science, 2022</div>
@@ -2292,6 +2526,16 @@
 
         <!-- Главная линия: Интерактив 2 — Калькулятор стыка -->
         <div class="wide sub-block-sm">
+          <figure class="apple-media">
+            <div class="apple-media-frame">
+              <img src="https://space-ludens.github.io/p34-atlas/assets/space-module.jpg" alt="Готовый интерьерный модуль пространства под ключ: единый стандарт замера, логистики и монтажа без разрозненных подрядчиков" width="1400" height="788" loading="lazy">
+            </div>
+            <figcaption>
+              <span><strong>От разрозненной вещи к готовому модулю.</strong> Когда замер, логистика КГТ и монтаж собраны в один визит, экономика канала меняется принципиально.</span>
+              <span class="apple-media-tag">Модуль под ключ</span>
+            </figcaption>
+          </figure>
+
           <div class="calc-panel" aria-labelledby="calc-title">
             <div class="calc-header">
               <p class="kicker">Интерактивный расчёт канала</p>
