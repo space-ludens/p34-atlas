@@ -2962,7 +2962,15 @@
         </div>
       </details>
 
-      <div class="footer-meta">Ноябрь 2026 · <a href="https://vates.one" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Vates Atlas</a> · Спецпроект «Последний метр у дома»</div>
+      <div class="footer-meta">
+        <div>Ноябрь 2026 · <a href="https://vates.one" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Vates Atlas</a> · Спецпроект «Последний метр у дома»</div>
+        <div style="margin-top:6px;font-size:0.78rem;color:var(--text-muted);line-height:1.5">
+          ИП Камынин Павел Викторович · ИНН 623007842385 · ОГРНИП 319500700002717 · <a href="mailto:pavel@vates.one" style="color:inherit">pavel@vates.one</a><br>
+          <a href="offer.html" target="_blank" rel="noopener noreferrer" style="color:inherit">Публичная оферта</a> ·
+          <a href="privacy.html" target="_blank" rel="noopener noreferrer" style="color:inherit">Политика конфиденциальности (152-ФЗ)</a> ·
+          <a href="consent.html" target="_blank" rel="noopener noreferrer" style="color:inherit">Согласие на обработку ПДн</a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -2997,20 +3005,32 @@
       </div>
     </div>
 
-    <div class="chat-paywall" id="chat-paywall" hidden>
+    <div class="chat-paywall" id="chat-paywall" hidden style="max-height:58vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
-        <strong style="color:var(--text-primary)">Расширенный доступ — 500 ₽ / 30 дней</strong>
+        <strong style="color:var(--text-primary)">Шаг 1 → Оплата · Расширенный доступ (500 ₽ / 30 дней)</strong>
         <button type="button" id="chat-paywall-close" aria-label="Скрыть форму" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:15px">✕</button>
       </div>
-      <div style="color:var(--text-muted)">
-        До 50 живых запросов в день к полной базе исследования (без VPN и Google-аккаунта) + расширенный PDF-гид по 4 бизнес-моделям и кейсам.
+      <div id="chat-seat-notice" hidden style="margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:var(--tension-soft);color:var(--tension);font-size:0.78rem;line-height:1.4">
+        Все 20 бесплатных мест для группы уже заняты. Заполните форму ниже, чтобы оформить расширенный доступ (500 ₽ / 30 дней) и получить PDF-гид.
       </div>
-      <form id="chat-lead-form" class="chat-paywall-row">
-        <label for="chat-lead-contact" class="sr-only">Telegram или Email</label>
-        <input type="text" id="chat-lead-contact" placeholder="Ваш @telegram или email" required>
-        <button type="submit" class="primary-pay">Получить · 500 ₽</button>
+      <div style="color:var(--text-muted);font-size:0.78rem;line-height:1.45">
+        До 50 живых запросов в день к полной базе исследования (без VPN и Google) + PDF-гид по 4 бизнес-моделям. Оплата ИП с электронным чеком по 54-ФЗ.
+      </div>
+      <form id="chat-lead-form" style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
+        <input type="text" id="chat-lead-name" placeholder="Ваше имя" required style="min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:var(--bg-page);color:var(--text-primary);font:inherit;font-size:0.82rem">
+        <input type="text" id="chat-lead-contact" placeholder="Email или @telegram (для ссылки на оплату и чека)" required style="min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:var(--bg-page);color:var(--text-primary);font:inherit;font-size:0.82rem">
+        <input type="text" id="chat-lead-role" placeholder="Сфера бизнеса / роль (необязательно)" style="min-height:34px;padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:var(--bg-page);color:var(--text-primary);font:inherit;font-size:0.8rem">
+        <label style="display:flex;align-items:flex-start;gap:7px;font-size:0.72rem;line-height:1.35;color:var(--text-secondary);cursor:pointer">
+          <input type="checkbox" id="chat-consent-pdn" required style="margin-top:2px;flex-shrink:0">
+          <span>Даю <a href="consent.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">согласие на обработку ПДн</a> (152-ФЗ), ознакомлен с <a href="privacy.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Политикой</a> и принимаю <a href="offer.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Публичную оферту</a> ИП Камынина П.В.</span>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:7px;font-size:0.72rem;line-height:1.35;color:var(--text-muted);cursor:pointer">
+          <input type="checkbox" id="chat-consent-mkt" style="margin-top:2px;flex-shrink:0">
+          <span>Согласен получать аналитические материалы Vates Atlas (необязательно)</span>
+        </label>
+        <button type="submit" class="primary-pay" style="width:100%;min-height:40px">Перейти к оплате · 500 ₽</button>
       </form>
-      <div id="chat-lead-status" style="margin-top:6px;font-size:0.76rem;color:var(--accent)"></div>
+      <div id="chat-lead-status" style="margin-top:7px;font-size:0.76rem;line-height:1.4;color:var(--accent)"></div>
       <details class="chat-code-toggle">
         <summary>У меня уже есть код доступа</summary>
         <form id="chat-code-form" class="chat-paywall-row">
@@ -3505,13 +3525,28 @@
       var accessCode = '';
       var accessTier = 'free';
       var accessLabel = '';
+      var leadSource = 'atlas_chat_500';
+      var clientId = (function () {
+        var cid = '';
+        try { cid = localStorage.getItem('p34-atlas-cid') || ''; } catch (e) {}
+        if (!cid) {
+          cid = 'c_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+          try { localStorage.setItem('p34-atlas-cid', cid); } catch (e) {}
+        }
+        return cid;
+      })();
 
       var quotaTextEl = document.getElementById('chat-quota-text');
       var upgradeBtn = document.getElementById('chat-upgrade-btn');
       var paywallEl = document.getElementById('chat-paywall');
       var paywallClose = document.getElementById('chat-paywall-close');
+      var seatNoticeEl = document.getElementById('chat-seat-notice');
       var leadForm = document.getElementById('chat-lead-form');
+      var leadName = document.getElementById('chat-lead-name');
       var leadContact = document.getElementById('chat-lead-contact');
+      var leadRole = document.getElementById('chat-lead-role');
+      var consentPdn = document.getElementById('chat-consent-pdn');
+      var consentMkt = document.getElementById('chat-consent-mkt');
       var leadStatus = document.getElementById('chat-lead-status');
       var codeForm = document.getElementById('chat-code-form');
       var codeInput = document.getElementById('chat-code-input');
@@ -3520,6 +3555,7 @@
         if (accessTier === 'practicum' || accessTier === 'pro') {
           upgradeBtn.hidden = true;
           paywallEl.hidden = true;
+          if (seatNoticeEl) seatNoticeEl.hidden = true;
           var label = accessLabel || 'Расширенный доступ';
           quotaTextEl.textContent = typeof remaining === 'number'
             ? (label + ' · осталось ' + remaining + ' запросов сегодня')
@@ -3538,7 +3574,7 @@
         fetch(CHAT_API_BASE + '/verify', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ code: c })
+          body: JSON.stringify({ code: c, client_id: clientId })
         })
           .then(function (r) { return r.json(); })
           .then(function (d) {
@@ -3546,11 +3582,22 @@
               accessCode = c;
               accessTier = d.tier || 'pro';
               accessLabel = d.label || 'Расширенный доступ';
+              if (d.tier === 'practicum' && d.seat_num && d.max_seats) {
+                accessLabel = accessLabel + ' (' + d.seat_num + '/' + d.max_seats + ')';
+              }
               try { localStorage.setItem('p34-atlas-code', c); } catch (e) {}
               updateQuotaUI(d.daily_limit);
               if (!silent) {
                 leadStatus.textContent = 'Код активирован: ' + accessLabel + ' (' + d.daily_limit + ' запросов/день).';
               }
+            } else if (d && d.seat_full) {
+              accessCode = '';
+              accessTier = 'free';
+              leadSource = 'seat_overflow';
+              try { localStorage.removeItem('p34-atlas-code'); } catch (e) {}
+              updateQuotaUI();
+              if (seatNoticeEl) seatNoticeEl.hidden = false;
+              paywallEl.hidden = false;
             } else if (!silent) {
               leadStatus.textContent = 'Код не найден. Проверьте правильность написания.';
             }
@@ -3588,18 +3635,37 @@
       if (leadForm) {
         leadForm.addEventListener('submit', function (e) {
           e.preventDefault();
+          var nameVal = leadName ? leadName.value.trim() : '';
           var contact = leadContact.value.trim();
+          var roleVal = leadRole ? leadRole.value.trim() : '';
+          var pdnOk = consentPdn ? consentPdn.checked : false;
+          var mktOk = consentMkt ? consentMkt.checked : false;
           if (contact.length < 3) return;
-          leadStatus.textContent = 'Отправляем заявку…';
+          if (!pdnOk) {
+            leadStatus.textContent = 'Поставьте галочку согласия на обработку ПДн (152-ФЗ) и принятия оферты.';
+            return;
+          }
+          leadStatus.textContent = 'Оформляем заявку и готовим переход к оплате…';
           fetch(CHAT_API_BASE + '/lead', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contact: contact, note: 'atlas_chat_500' })
+            body: JSON.stringify({
+              name: nameVal,
+              contact: contact,
+              role: roleVal,
+              source: leadSource,
+              consent_pdn: pdnOk,
+              consent_marketing: mktOk
+            })
           })
             .then(function (r) { return r.json(); })
             .then(function (d) {
               leadStatus.textContent = (d && (d.message || d.error)) || 'Заявка принята!';
-              if (d && d.ok) leadContact.value = '';
+              if (d && d.ok) {
+                leadContact.value = '';
+                if (leadName) leadName.value = '';
+                if (leadRole) leadRole.value = '';
+              }
             })
             .catch(function () {
               leadStatus.textContent = 'Ошибка сети — попробуйте ещё раз чуть позже.';
@@ -3648,7 +3714,7 @@
         fetch(CHAT_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question: trimmed, conversation_id: chatConvId, code: accessCode })
+          body: JSON.stringify({ question: trimmed, conversation_id: chatConvId, code: accessCode, client_id: clientId })
         })
           .then(function (res) {
             return res.json().then(function (data) {
