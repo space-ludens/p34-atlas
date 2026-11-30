@@ -3052,8 +3052,11 @@
     </form>
 
     <div class="chat-foot">
-      <a class="chat-ext-link" href="https://notebooklm.google.com/notebook/02e36038-3a4e-490c-98c6-dd3cfe4cdeb2" target="_blank" rel="noopener noreferrer">Открыть публичный NotebookLM ↗</a>
-      <div>открытая подборка без личных данных · нужен Google-аккаунт и VPN из РФ</div>
+      <div id="chat-nlm-wrap" hidden>
+        <a class="chat-ext-link" id="chat-nlm-link" href="https://notebooklm.google.com/notebook/02e36038-3a4e-490c-98c6-dd3cfe4cdeb2" target="_blank" rel="noopener noreferrer">Открыть публичный NotebookLM ↗</a>
+        <div>открытая подборка без личных данных · нужен Google-аккаунт и VPN из РФ</div>
+      </div>
+      <div id="chat-public-foot">Ответы строятся по базе исследования (105 открытых источников) · работает без VPN</div>
     </div>
   </section>
 
@@ -3579,6 +3582,12 @@
       }
 
       function updateQuotaUI(remaining) {
+        var nlmWrap = document.getElementById('chat-nlm-wrap');
+        var pubFoot = document.getElementById('chat-public-foot');
+        var canSeeNlm = (accessTier === 'practicum' || accessTier === 'pro' || isPracticumRoute);
+        if (nlmWrap) nlmWrap.hidden = !canSeeNlm;
+        if (pubFoot) pubFoot.hidden = canSeeNlm;
+
         if (accessTier === 'practicum' || accessTier === 'pro') {
           upgradeBtn.hidden = true;
           paywallEl.hidden = true;
@@ -3690,6 +3699,8 @@
         if (slEl) slEl.addEventListener('change', function () { window.__atlasTrack('calc_used'); });
         var cfEl = document.getElementById('chat-fab');
         if (cfEl) cfEl.addEventListener('click', function () { window.__atlasTrack('chat_open'); });
+        var nlmEl = document.getElementById('chat-nlm-link');
+        if (nlmEl) nlmEl.addEventListener('click', function () { window.__atlasTrack('nlm_click'); });
         var dgEl = document.getElementById('diagnostic');
         if (dgEl) dgEl.addEventListener('click', function (e) {
           if (e.target && e.target.closest && e.target.closest('.diag-option')) window.__atlasTrack('diag_done');
