@@ -2654,13 +2654,13 @@
 
   <section class="chat-dialog" id="chat-dialog" role="dialog" aria-modal="true" aria-labelledby="chat-title" hidden>
     <div class="chat-head">
-      <h2 class="chat-title" id="chat-title">Быстрые ответы по разбору + чат с NotebookLM</h2>
+      <h2 class="chat-title" id="chat-title">Живой чат с базой исследования</h2>
       <button type="button" class="chat-close" id="chat-close" aria-label="Закрыть окно">×</button>
     </div>
 
     <div class="chat-body" id="chat-messages" aria-live="polite">
       <div class="chat-msg chat-msg-bot">
-        Это локальный поиск по разделам этой страницы (не живой ИИ). Выберите вопрос ниже или введите ключевое слово — а для свободного диалога по всей открытой базе перейдите в публичный NotebookLM внизу окна.
+        Задайте любой вопрос — запрос уходит напрямую в живую базу исследования (работает без VPN и без входа в Google). Ответ по источникам обычно приходит за 5–15 секунд.
       </div>
       <div class="chat-chips" id="chat-chips">
         <button type="button" class="chat-chip" data-q="Как именно Nextdoor и Kakao зарабатывают на локальном бизнесе?">Как именно Nextdoor и Kakao зарабатывают на локальном бизнесе?</button>
@@ -3145,20 +3145,79 @@
         return 'В кратком поиске по этой странице ответа не нашлось — попробуйте ключевые слова (маркетплейсы, слабые связи, 15-минутный квартал, КРТ, 289-ФЗ, калькулятор) или откройте публичный NotebookLM ниже для свободного диалога.';
       }
 
-      function appendMessage(text, isUser) {
+      var CHAT_API_URL = 'https://mcp.vates.one/atlas-chat/ask';
+      var chatConvId = '';
+      var chatBusy = false;
+
+      function formatBotHtml(raw) {
+        var s = String(raw || '').replace(/\\\$/g, '$');
+        s = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/(^|\s)\*([^*\n]+?)\*(?=\s|[.,;:!?)]|$)/g, '$1<em>$2</em>');
+        s = s.replace(/^###\s+(.+)$/gm, '<strong>$1</strong>');
+        s = s.replace(/^\s*[\*\-]\s+/gm, '• ');
+        s = s.replace(/\n/g, '<br>');
+        return s;
+      }
+
+      function appendMessage(text, isUser, asHtml) {
         var div = document.createElement('div');
         div.className = 'chat-msg ' + (isUser ? 'chat-msg-user' : 'chat-msg-bot');
-        div.textContent = text;
+        if (asHtml) {
+          div.innerHTML = text;
+        } else {
+          div.textContent = text;
+        }
         chatMessages.appendChild(div);
         chatMessages.scrollTop = chatMessages.scrollHeight;
+        return div;
+      }
+
+      function setChatBusy(busy) {
+        chatBusy = busy;
+        chatInput.disabled = busy;
+        var submitBtn = chatForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = busy;
       }
 
       function handleQuestion(q) {
         var trimmed = q.trim();
-        if (!trimmed) return;
-        appendMessage(trimmed, true);
-        var reply = findAnswer(trimmed);
-        appendMessage(reply, false);
+        if (!trimmed || chatBusy) return;
+        appendMessage(trimmed, true, false);
+        setChatBusy(true);
+        var loadingEl = appendMessage('Ищу ответ в базе источников (5–15 сек)…', false, false);
+
+        fetch(CHAT_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: trimmed, conversation_id: chatConvId })
+        })
+          .then(function (res) {
+            return res.json().then(function (data) {
+              return { ok: res.ok, data: data };
+            });
+          })
+          .then(function (r) {
+            if (r.ok && r.data && r.data.answer) {
+              if (r.data.conversation_id) chatConvId = r.data.conversation_id;
+              var meta = r.data.sources_count
+                ? '<div style="margin-top:8px;font-size:0.75rem;opacity:0.7">Источников использовано: ' + r.data.sources_count + '</div>'
+                : '';
+              loadingEl.innerHTML = formatBotHtml(r.data.answer) + meta;
+            } else {
+              var errMsg = (r.data && r.data.error) ? r.data.error : 'Блокнот временно не ответил.';
+              loadingEl.textContent = errMsg + ' ' + findAnswer(trimmed);
+            }
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+          })
+          .catch(function () {
+            loadingEl.textContent = 'Нет связи с сервером — показываю краткий локальный ответ: ' + findAnswer(trimmed);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+          })
+          .finally(function () {
+            setChatBusy(false);
+            chatInput.focus();
+          });
       }
 
       function openChat(triggerEl) {
