@@ -3007,13 +3007,13 @@
 
     <div class="chat-paywall" id="chat-paywall" hidden style="max-height:58vh;overflow-y:auto">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
-        <strong style="color:var(--text-primary)">Шаг 1 → Оплата · Расширенный доступ (500 ₽ / 30 дней)</strong>
+        <strong id="chat-paywall-title" style="color:var(--text-primary)">Шаг 1 → Оплата · Расширенный доступ (500 ₽ / 30 дней)</strong>
         <button type="button" id="chat-paywall-close" aria-label="Скрыть форму" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:15px">✕</button>
       </div>
       <div id="chat-seat-notice" hidden style="margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:var(--tension-soft);color:var(--tension);font-size:0.78rem;line-height:1.4">
         Все 20 бесплатных мест для группы уже заняты. Заполните форму ниже, чтобы оформить расширенный доступ (500 ₽ / 30 дней) и получить PDF-гид.
       </div>
-      <div style="color:var(--text-muted);font-size:0.78rem;line-height:1.45">
+      <div id="chat-paywall-desc" style="color:var(--text-muted);font-size:0.78rem;line-height:1.45">
         До 50 живых запросов в день к полной базе исследования (без VPN и Google) + PDF-гид по 4 бизнес-моделям. Оплата ИП с электронным чеком по 54-ФЗ.
       </div>
       <form id="chat-lead-form" style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
@@ -3028,7 +3028,7 @@
           <input type="checkbox" id="chat-consent-mkt" style="margin-top:2px;flex-shrink:0">
           <span>Согласен получать аналитические материалы Vates Atlas (необязательно)</span>
         </label>
-        <button type="submit" class="primary-pay" style="width:100%;min-height:40px">Перейти к оплате · 500 ₽</button>
+        <button type="submit" id="chat-paywall-submit" class="primary-pay" style="width:100%;min-height:40px">Перейти к оплате · 500 ₽</button>
       </form>
       <div id="chat-lead-status" style="margin-top:7px;font-size:0.76rem;line-height:1.4;color:var(--accent)"></div>
       <details class="chat-code-toggle">
@@ -3614,6 +3614,9 @@
         if (!urlCode && /^\/p34(\/|$)/i.test(window.location.pathname || '')) {
           urlCode = 'P34-PRACTICUM';
         }
+        if (urlCode.toUpperCase() === 'P34-PRACTICUM' && upgradeBtn) {
+          upgradeBtn.hidden = true;
+        }
         var saved = '';
         try { saved = localStorage.getItem('p34-atlas-code') || ''; } catch (e) {}
         var initial = urlCode || saved;
@@ -3732,10 +3735,26 @@
                 ? '<div style="margin-top:8px;font-size:0.75rem;opacity:0.7">' + bits.join(' · ') + '</div>'
                 : '';
               loadingEl.innerHTML = formatBotHtml(r.data.answer) + meta;
-            } else if (r.status === 402 || (r.data && r.data.code === 'paywall')) {
+            } else if (r.status === 402 || (r.data && (r.data.code === 'paywall' || r.data.code === 'practicum_limit'))) {
               updateQuotaUI(0);
+              var isPracticumLimit = (r.data && r.data.code === 'practicum_limit') || accessTier === 'practicum';
+              var pwTitle = document.getElementById('chat-paywall-title');
+              var pwDesc = document.getElementById('chat-paywall-desc');
+              var pwBtn = document.getElementById('chat-paywall-submit');
+              if (isPracticumLimit) {
+                leadSource = 'practicum_tokens';
+                if (pwTitle) pwTitle.textContent = 'Лимит 5 бесплатных вопросов на сегодня исчерпан';
+                if (pwDesc) pwDesc.textContent = 'Живые запросы к базе расходуют платные токены. Если нужно задать больше вопросов, оставьте контакт ниже — согласуем компенсацию расхода токенов и расширим лимит.';
+                if (pwBtn) pwBtn.textContent = 'Компенсировать расход токенов';
+                loadingEl.textContent = 'Вы использовали 5 бесплатных вопросов к базе на сегодня. Живые запросы расходуют платные токены — оставьте контакт в форме ниже, чтобы компенсировать расход токенов и продолжить работу.';
+              } else {
+                leadSource = 'atlas_chat_500';
+                if (pwTitle) pwTitle.textContent = 'Шаг 1 → Оплата · Расширенный доступ (500 ₽ / 30 дней)';
+                if (pwDesc) pwDesc.textContent = 'До 50 живых запросов в день к полной базе исследования (без VPN и Google) + PDF-гид по 4 бизнес-моделям. Оплата ИП с электронным чеком по 54-ФЗ.';
+                if (pwBtn) pwBtn.textContent = 'Перейти к оплате · 500 ₽';
+                loadingEl.textContent = 'Бесплатный дневной лимит (5 живых вопросов) исчерпан. Заполните форму ниже для расширенного доступа (500 ₽ / 30 дней + PDF-гид) или введите код доступа.';
+              }
               paywallEl.hidden = false;
-              loadingEl.textContent = 'Бесплатный дневной лимит (5 живых вопросов) исчерпан. Оформите расширенный доступ ниже (500 ₽ / 30 дней + PDF-гид) или введите код доступа.';
             } else {
               var errMsg = (r.data && r.data.error) ? r.data.error : 'База временно не ответила.';
               loadingEl.textContent = errMsg;
