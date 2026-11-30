@@ -3022,7 +3022,7 @@
         <input type="text" id="chat-lead-role" placeholder="Сфера бизнеса / роль (необязательно)" style="min-height:34px;padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:var(--bg-page);color:var(--text-primary);font:inherit;font-size:0.8rem">
         <label style="display:flex;align-items:flex-start;gap:7px;font-size:0.72rem;line-height:1.35;color:var(--text-secondary);cursor:pointer">
           <input type="checkbox" id="chat-consent-pdn" required style="margin-top:2px;flex-shrink:0">
-          <span>Даю <a href="consent.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">согласие на обработку ПДн</a> (152-ФЗ), ознакомлен с <a href="privacy.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Политикой</a> и принимаю <a href="offer.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Публичную оферту</a> ИП Камынина П.В.</span>
+          <span id="chat-consent-pdn-text">Даю <a href="consent.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">согласие на обработку ПДн</a> (152-ФЗ), ознакомлен с <a href="privacy.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Политикой</a> и принимаю <a href="offer.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Публичную оферту</a> ИП Камынина П.В.</span>
         </label>
         <label style="display:flex;align-items:flex-start;gap:7px;font-size:0.72rem;line-height:1.35;color:var(--text-muted);cursor:pointer">
           <input type="checkbox" id="chat-consent-mkt" style="margin-top:2px;flex-shrink:0">
@@ -3551,6 +3551,33 @@
       var codeForm = document.getElementById('chat-code-form');
       var codeInput = document.getElementById('chat-code-input');
 
+      var isPracticumRoute = /^\/p34(\/|$)/i.test(window.location.pathname || '');
+
+      function applyPracticumFormMode(isOverflow) {
+        leadSource = isOverflow ? 'practicum_overflow' : 'practicum_access';
+        var pwTitle = document.getElementById('chat-paywall-title');
+        var pwDesc = document.getElementById('chat-paywall-desc');
+        var pwBtn = document.getElementById('chat-paywall-submit');
+        var pdnText = document.getElementById('chat-consent-pdn-text');
+        if (upgradeBtn) upgradeBtn.hidden = true;
+        if (seatNoticeEl) seatNoticeEl.hidden = true;
+        if (pwTitle) {
+          pwTitle.textContent = isOverflow
+            ? 'Персональный запрос расширенного доступа'
+            : 'Лимит 5 вопросов на сегодня исчерпан';
+        }
+        if (pwDesc) {
+          pwDesc.textContent = isOverflow
+            ? 'Текущая групповая квота (20 мест) заполнена. Оставьте контакт — откроем персональный доступ к базе исследования для работы над проектом.'
+            : 'Оставьте контакт, если нужен расширенный доступ к базе исследования для работы над проектом — откроем персональный лимит вручную.';
+        }
+        if (leadContact) leadContact.placeholder = 'Ваш @telegram или email';
+        if (pdnText) {
+          pdnText.innerHTML = 'Даю <a href="consent.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">согласие на обработку ПДн</a> (152-ФЗ) и ознакомлен с <a href="privacy.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Политикой конфиденциальности</a>.';
+        }
+        if (pwBtn) pwBtn.textContent = 'Запросить расширенный доступ';
+      }
+
       function updateQuotaUI(remaining) {
         if (accessTier === 'practicum' || accessTier === 'pro') {
           upgradeBtn.hidden = true;
@@ -3560,6 +3587,11 @@
           quotaTextEl.textContent = typeof remaining === 'number'
             ? (label + ' · осталось ' + remaining + ' запросов сегодня')
             : (label + ' активен');
+        } else if (isPracticumRoute) {
+          upgradeBtn.hidden = true;
+          quotaTextEl.textContent = typeof remaining === 'number'
+            ? ('Доступ к базе: осталось ' + remaining + ' вопросов сегодня')
+            : 'Доступ к базе: до 5 вопросов в день';
         } else {
           upgradeBtn.hidden = false;
           quotaTextEl.textContent = typeof remaining === 'number'
@@ -3593,10 +3625,14 @@
             } else if (d && d.seat_full) {
               accessCode = '';
               accessTier = 'free';
-              leadSource = 'seat_overflow';
               try { localStorage.removeItem('p34-atlas-code'); } catch (e) {}
               updateQuotaUI();
-              if (seatNoticeEl) seatNoticeEl.hidden = false;
+              if (isPracticumRoute || c === 'P34-PRACTICUM') {
+                applyPracticumFormMode(true);
+              } else {
+                leadSource = 'seat_overflow';
+                if (seatNoticeEl) seatNoticeEl.hidden = false;
+              }
               paywallEl.hidden = false;
             } else if (!silent) {
               leadStatus.textContent = 'Код не найден. Проверьте правильность написания.';
@@ -3737,18 +3773,15 @@
               loadingEl.innerHTML = formatBotHtml(r.data.answer) + meta;
             } else if (r.status === 402 || (r.data && (r.data.code === 'paywall' || r.data.code === 'practicum_limit'))) {
               updateQuotaUI(0);
-              var isPracticumLimit = (r.data && r.data.code === 'practicum_limit') || accessTier === 'practicum';
-              var pwTitle = document.getElementById('chat-paywall-title');
-              var pwDesc = document.getElementById('chat-paywall-desc');
-              var pwBtn = document.getElementById('chat-paywall-submit');
+              var isPracticumLimit = (r.data && r.data.code === 'practicum_limit') || accessTier === 'practicum' || isPracticumRoute;
               if (isPracticumLimit) {
-                leadSource = 'practicum_tokens';
-                if (pwTitle) pwTitle.textContent = 'Лимит 5 бесплатных вопросов на сегодня исчерпан';
-                if (pwDesc) pwDesc.textContent = 'Живые запросы к базе расходуют платные токены. Если нужно задать больше вопросов, оставьте контакт ниже — согласуем компенсацию расхода токенов и расширим лимит.';
-                if (pwBtn) pwBtn.textContent = 'Компенсировать расход токенов';
-                loadingEl.textContent = 'Вы использовали 5 бесплатных вопросов к базе на сегодня. Живые запросы расходуют платные токены — оставьте контакт в форме ниже, чтобы компенсировать расход токенов и продолжить работу.';
+                applyPracticumFormMode(false);
+                loadingEl.textContent = 'Вы использовали 5 вопросов к базе на сегодня. Если нужен расширенный доступ для работы над проектом, оставьте контакт в форме ниже — откроем персональный лимит.';
               } else {
                 leadSource = 'atlas_chat_500';
+                var pwTitle = document.getElementById('chat-paywall-title');
+                var pwDesc = document.getElementById('chat-paywall-desc');
+                var pwBtn = document.getElementById('chat-paywall-submit');
                 if (pwTitle) pwTitle.textContent = 'Шаг 1 → Оплата · Расширенный доступ (500 ₽ / 30 дней)';
                 if (pwDesc) pwDesc.textContent = 'До 50 живых запросов в день к полной базе исследования (без VPN и Google) + PDF-гид по 4 бизнес-моделям. Оплата ИП с электронным чеком по 54-ФЗ.';
                 if (pwBtn) pwBtn.textContent = 'Перейти к оплате · 500 ₽';
