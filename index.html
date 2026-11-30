@@ -9,12 +9,12 @@
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:url" content="https://space-ludens.github.io/p34-atlas/">
-  <meta property="og:title" content="Последний метр у дома: где остаётся маржа МСБ">
+  <meta property="og:url" content="https://atlas.vates.one/">
+  <meta property="og:title" content="Vates Atlas · Последний метр у дома: где остаётся маржа МСБ">
   <meta property="og:description" content="Разбор на цифрах за 7 минут: комиссии 40–48%, гипотеза слабых связей, мировые и российские экосистемы у дома, калькулятор канала и быстрая развилка.">
-  <meta property="og:image" content="https://space-ludens.github.io/p34-atlas/assets/hero-district.jpg">
+  <meta property="og:image" content="https://atlas.vates.one/assets/hero-district.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://space-ludens.github.io/p34-atlas/assets/hero-district.jpg">
+  <meta name="twitter:image" content="https://atlas.vates.one/assets/hero-district.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B5E63'/%3E%3Cpath d='M8 22V13.5L16 8l8 5.5V22h-5.5v-5.5h-5V22H8z' fill='%23FAF8F4'/%3E%3C/svg%3E">
   <script>
     (function () {
@@ -2249,7 +2249,7 @@
     <div class="header-inner">
       <a class="brand-link" href="#top" aria-label="Последний метр — к началу">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-text">Последний метр</span>
+        <span class="brand-text">Vates Atlas · Последний метр</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Разделы исследования">
@@ -2962,7 +2962,7 @@
         </div>
       </details>
 
-      <div class="footer-meta">Ноябрь 2026 · Спецпроект «Последний метр у дома»</div>
+      <div class="footer-meta">Ноябрь 2026 · <a href="https://vates.one" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Vates Atlas</a> · Спецпроект «Последний метр у дома»</div>
     </div>
   </footer>
 
@@ -3496,7 +3496,9 @@
         return 'В кратком поиске по этой странице ответа не нашлось — попробуйте ключевые слова (маркетплейсы, слабые связи, 15-минутный квартал, КРТ, 289-ФЗ, калькулятор) или откройте публичный NotebookLM ниже для свободного диалога.';
       }
 
-      var CHAT_API_BASE = 'https://mcp.vates.one/atlas-chat';
+      var CHAT_API_BASE = (window.location.hostname === 'atlas.vates.one')
+        ? '/atlas-chat'
+        : 'https://mcp.vates.one/atlas-chat';
       var CHAT_API_URL = CHAT_API_BASE + '/ask';
       var chatConvId = '';
       var chatBusy = false;
@@ -3562,6 +3564,9 @@
           var params = new URLSearchParams(window.location.search);
           urlCode = params.get('code') || '';
         } catch (e) {}
+        if (!urlCode && /^\/p34(\/|$)/i.test(window.location.pathname || '')) {
+          urlCode = 'P34-PRACTICUM';
+        }
         var saved = '';
         try { saved = localStorage.getItem('p34-atlas-code') || ''; } catch (e) {}
         var initial = urlCode || saved;
