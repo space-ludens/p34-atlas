@@ -1879,6 +1879,75 @@
     .chat-ext-link:hover {
       text-decoration: underline;
     }
+    /* UX QA Hotfixes (1440px & 390px) */
+    [hidden] {
+      display: none !important;
+    }
+
+    .calc-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 860px) {
+      .calc-cards {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .calc-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .calc-card-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-height: 0;
+    }
+
+    .calc-winner-tag {
+      white-space: normal;
+      max-width: 100%;
+      line-height: 1.3;
+    }
+
+    .calc-metrics {
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .chat-head,
+    .chat-form,
+    .chat-foot {
+      flex-shrink: 0;
+      overflow: visible;
+    }
+
+    .chat-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        gap: 8px;
+        padding-inline: 12px;
+      }
+      header nav {
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow-x: auto;
+        gap: 2px;
+        padding-right: 12px;
+        -webkit-overflow-scrolling: touch;
+      }
+      header nav a {
+        font-size: 0.78rem;
+        padding: 6px 7px;
+      }
+    }
   </style>
 </head>
 <body id="top">
