@@ -1930,6 +1930,84 @@
       overflow-y: auto;
     }
 
+    .chat-status-bar {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chat-upgrade-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 28px;
+    }
+
+    .chat-paywall {
+      flex-shrink: 0;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .chat-paywall-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chat-paywall input {
+      flex: 1;
+      min-width: 0;
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .chat-paywall button.primary-pay {
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chat-code-toggle {
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .chat-code-toggle summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
     @media (max-width: 640px) {
       .header-inner {
         gap: 8px;
@@ -2658,6 +2736,11 @@
       <button type="button" class="chat-close" id="chat-close" aria-label="Закрыть окно">×</button>
     </div>
 
+    <div class="chat-status-bar" id="chat-status-bar">
+      <span id="chat-quota-text">Бесплатно: до 5 живых вопросов в день</span>
+      <button type="button" class="chat-upgrade-btn" id="chat-upgrade-btn">Расширенный доступ · 500 ₽</button>
+    </div>
+
     <div class="chat-body" id="chat-messages" aria-live="polite">
       <div class="chat-msg chat-msg-bot">
         Задайте любой вопрос — запрос уходит напрямую в живую базу исследования (работает без VPN и без входа в Google). Ответ по источникам обычно приходит за 5–15 секунд.
@@ -2668,6 +2751,30 @@
         <button type="button" class="chat-chip" data-q="Какие риски у модели 15-минутного квартала?">Какие риски у модели 15-минутного квартала?</button>
         <button type="button" class="chat-chip" data-q="Что меняет закон 289-ФЗ для независимого бизнеса?">Что меняет закон 289-ФЗ для независимого бизнеса?</button>
       </div>
+    </div>
+
+    <div class="chat-paywall" id="chat-paywall" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+        <strong style="color:var(--text-primary)">Расширенный доступ — 500 ₽ / 30 дней</strong>
+        <button type="button" id="chat-paywall-close" aria-label="Скрыть форму" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:15px">✕</button>
+      </div>
+      <div style="color:var(--text-muted)">
+        До 50 живых запросов в день к полной базе исследования (без VPN и Google-аккаунта) + расширенный PDF-гид по 4 бизнес-моделям и кейсам.
+      </div>
+      <form id="chat-lead-form" class="chat-paywall-row">
+        <label for="chat-lead-contact" class="sr-only">Telegram или Email</label>
+        <input type="text" id="chat-lead-contact" placeholder="Ваш @telegram или email" required>
+        <button type="submit" class="primary-pay">Получить · 500 ₽</button>
+      </form>
+      <div id="chat-lead-status" style="margin-top:6px;font-size:0.76rem;color:var(--accent)"></div>
+      <details class="chat-code-toggle">
+        <summary>У меня уже есть код доступа</summary>
+        <form id="chat-code-form" class="chat-paywall-row">
+          <label for="chat-code-input" class="sr-only">Код доступа</label>
+          <input type="text" id="chat-code-input" placeholder="Введите код доступа">
+          <button type="submit" class="primary-pay">Активировать</button>
+        </form>
+      </details>
     </div>
 
     <form class="chat-form" id="chat-form">
@@ -3145,9 +3252,111 @@
         return 'В кратком поиске по этой странице ответа не нашлось — попробуйте ключевые слова (маркетплейсы, слабые связи, 15-минутный квартал, КРТ, 289-ФЗ, калькулятор) или откройте публичный NotebookLM ниже для свободного диалога.';
       }
 
-      var CHAT_API_URL = 'https://mcp.vates.one/atlas-chat/ask';
+      var CHAT_API_BASE = 'https://mcp.vates.one/atlas-chat';
+      var CHAT_API_URL = CHAT_API_BASE + '/ask';
       var chatConvId = '';
       var chatBusy = false;
+      var accessCode = '';
+      var accessTier = 'free';
+      var accessLabel = '';
+
+      var quotaTextEl = document.getElementById('chat-quota-text');
+      var upgradeBtn = document.getElementById('chat-upgrade-btn');
+      var paywallEl = document.getElementById('chat-paywall');
+      var paywallClose = document.getElementById('chat-paywall-close');
+      var leadForm = document.getElementById('chat-lead-form');
+      var leadContact = document.getElementById('chat-lead-contact');
+      var leadStatus = document.getElementById('chat-lead-status');
+      var codeForm = document.getElementById('chat-code-form');
+      var codeInput = document.getElementById('chat-code-input');
+
+      function updateQuotaUI(remaining) {
+        if (accessTier === 'practicum' || accessTier === 'pro') {
+          upgradeBtn.hidden = true;
+          paywallEl.hidden = true;
+          var label = accessLabel || 'Расширенный доступ';
+          quotaTextEl.textContent = typeof remaining === 'number'
+            ? (label + ' · осталось ' + remaining + ' запросов сегодня')
+            : (label + ' активен');
+        } else {
+          upgradeBtn.hidden = false;
+          quotaTextEl.textContent = typeof remaining === 'number'
+            ? ('Бесплатно: осталось ' + remaining + ' живых вопросов сегодня')
+            : 'Бесплатно: до 5 живых вопросов в день';
+        }
+      }
+
+      function activateCode(rawCode, silent) {
+        var c = String(rawCode || '').trim().toUpperCase();
+        if (!c) return;
+        fetch(CHAT_API_BASE + '/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: c })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d && d.valid) {
+              accessCode = c;
+              accessTier = d.tier || 'pro';
+              accessLabel = d.label || 'Расширенный доступ';
+              try { localStorage.setItem('p34-atlas-code', c); } catch (e) {}
+              updateQuotaUI(d.daily_limit);
+              if (!silent) {
+                leadStatus.textContent = 'Код активирован: ' + accessLabel + ' (' + d.daily_limit + ' запросов/день).';
+              }
+            } else if (!silent) {
+              leadStatus.textContent = 'Код не найден. Проверьте правильность написания.';
+            }
+          })
+          .catch(function () {});
+      }
+
+      (function initAccessCode() {
+        var urlCode = '';
+        try {
+          var params = new URLSearchParams(window.location.search);
+          urlCode = params.get('code') || '';
+        } catch (e) {}
+        var saved = '';
+        try { saved = localStorage.getItem('p34-atlas-code') || ''; } catch (e) {}
+        var initial = urlCode || saved;
+        if (initial) {
+          activateCode(initial, true);
+        } else {
+          updateQuotaUI();
+        }
+      })();
+
+      if (upgradeBtn) upgradeBtn.addEventListener('click', function () { paywallEl.hidden = !paywallEl.hidden; });
+      if (paywallClose) paywallClose.addEventListener('click', function () { paywallEl.hidden = true; });
+      if (codeForm) {
+        codeForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          activateCode(codeInput.value, false);
+        });
+      }
+      if (leadForm) {
+        leadForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var contact = leadContact.value.trim();
+          if (contact.length < 3) return;
+          leadStatus.textContent = 'Отправляем заявку…';
+          fetch(CHAT_API_BASE + '/lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contact: contact, note: 'atlas_chat_500' })
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              leadStatus.textContent = (d && (d.message || d.error)) || 'Заявка принята!';
+              if (d && d.ok) leadContact.value = '';
+            })
+            .catch(function () {
+              leadStatus.textContent = 'Ошибка сети — попробуйте ещё раз чуть позже.';
+            });
+        });
+      }
 
       function formatBotHtml(raw) {
         var s = String(raw || '').replace(/\\\$/g, '$');
@@ -3190,23 +3399,31 @@
         fetch(CHAT_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question: trimmed, conversation_id: chatConvId })
+          body: JSON.stringify({ question: trimmed, conversation_id: chatConvId, code: accessCode })
         })
           .then(function (res) {
             return res.json().then(function (data) {
-              return { ok: res.ok, data: data };
+              return { ok: res.ok, status: res.status, data: data };
             });
           })
           .then(function (r) {
             if (r.ok && r.data && r.data.answer) {
               if (r.data.conversation_id) chatConvId = r.data.conversation_id;
-              var meta = r.data.sources_count
-                ? '<div style="margin-top:8px;font-size:0.75rem;opacity:0.7">Источников использовано: ' + r.data.sources_count + '</div>'
+              if (typeof r.data.remaining === 'number') updateQuotaUI(r.data.remaining);
+              var bits = [];
+              if (r.data.sources_count) bits.push('Источников: ' + r.data.sources_count);
+              if (r.data.cached) bits.push('мгновенно из кеша');
+              var meta = bits.length
+                ? '<div style="margin-top:8px;font-size:0.75rem;opacity:0.7">' + bits.join(' · ') + '</div>'
                 : '';
               loadingEl.innerHTML = formatBotHtml(r.data.answer) + meta;
+            } else if (r.status === 402 || (r.data && r.data.code === 'paywall')) {
+              updateQuotaUI(0);
+              paywallEl.hidden = false;
+              loadingEl.textContent = 'Бесплатный дневной лимит (5 живых вопросов) исчерпан. Оформите расширенный доступ ниже (500 ₽ / 30 дней + PDF-гид) или введите код доступа.';
             } else {
-              var errMsg = (r.data && r.data.error) ? r.data.error : 'Блокнот временно не ответил.';
-              loadingEl.textContent = errMsg + ' ' + findAnswer(trimmed);
+              var errMsg = (r.data && r.data.error) ? r.data.error : 'База временно не ответила.';
+              loadingEl.textContent = errMsg;
             }
             chatMessages.scrollTop = chatMessages.scrollHeight;
           })
