@@ -159,15 +159,24 @@
 
     /* Layout Containers */
     .prose {
-      max-width: 720px;
+      width: 100%;
+      max-width: 740px;
       margin-inline: auto;
-      padding-inline: clamp(18px, 4vw, 24px);
+      padding-inline: 24px;
     }
 
     .wide {
+      width: 100%;
       max-width: 1040px;
       margin-inline: auto;
-      padding-inline: clamp(18px, 4vw, 24px);
+      padding-inline: 24px;
+    }
+
+    @media (max-width: 639px) {
+      .prose,
+      .wide {
+        padding-inline: 16px;
+      }
     }
 
     /* Header */
@@ -183,9 +192,10 @@
     }
 
     .header-inner {
+      width: 100%;
       max-width: 1040px;
       margin-inline: auto;
-      padding-inline: clamp(18px, 4vw, 24px);
+      padding-inline: 24px;
       height: 56px;
       display: flex;
       align-items: center;
@@ -538,44 +548,73 @@
       transition: transform 0.2s ease;
     }
 
-    .basis-box[open] .basis-arrow {
-      transform: rotate(180deg);
+    .basis-open {
+      margin-top: clamp(32px, 4.5vw, 48px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(22px, 3vw, 32px);
+      box-shadow: var(--shadow-card);
     }
 
-    .basis-content {
-      padding: 4px 20px 22px;
-      border-top: 1px solid var(--border);
+    .basis-open-head {
+      margin-bottom: 20px;
+    }
+
+    .basis-open-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2vw, 1.45rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+      margin: 0 0 6px;
     }
 
     .basis-intro {
-      font-size: 0.9375rem;
+      font-size: 0.95rem;
+      line-height: 1.55;
       color: var(--text-secondary);
-      margin: 14px 0 18px;
+      margin: 0;
     }
 
     .basis-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
+      align-items: stretch;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 639px) {
       .basis-grid {
         grid-template-columns: 1fr;
+        gap: 12px;
       }
     }
 
     .basis-item {
-      padding: 14px 16px;
+      padding: 16px 18px;
       background: var(--bg-subtle);
+      border: 1px solid var(--border);
       border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .basis-item-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
     }
 
     .basis-item-title {
       font-weight: 600;
-      font-size: 0.9375rem;
+      font-size: 0.975rem;
       color: var(--text-primary);
       margin-bottom: 6px;
+      line-height: 1.35;
     }
 
     .basis-item-text {
@@ -589,12 +628,14 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
+      align-items: stretch;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
+      align-items: stretch;
     }
 
     @media (max-width: 900px) {
@@ -603,7 +644,7 @@
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 639px) {
       .grid-3,
       .grid-2 {
         grid-template-columns: 1fr;
@@ -1605,13 +1646,27 @@
       display: none;
     }
 
+    @keyframes chatReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .chat-dialog {
       position: fixed;
-      right: 20px;
-      bottom: max(20px, env(safe-area-inset-bottom));
+      right: 24px;
+      bottom: 24px;
+      left: auto;
       z-index: 60;
-      width: min(390px, calc(100vw - 32px));
-      max-height: min(78vh, 660px);
+      width: 420px;
+      max-width: calc(100vw - 48px);
+      max-height: min(680px, calc(100vh - 48px));
+      transform: none;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -1619,42 +1674,47 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      animation: chatReveal 0.18s ease-out;
     }
 
     .chat-dialog[hidden] {
       display: none;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 639px) {
       .chat-dialog {
-        left: 0;
-        right: 0;
-        bottom: 0;
-        width: 100%;
-        max-height: 85dvh;
-        border-radius: 16px 16px 0 0;
-        border-left: 0;
-        border-right: 0;
-        border-bottom: 0;
-        padding-bottom: env(safe-area-inset-bottom);
+        left: 12px;
+        right: 12px;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        width: auto;
+        max-width: none;
+        max-height: calc(100dvh - 24px);
+        border-radius: 16px;
       }
     }
 
     .chat-head {
-      padding: 12px 14px 12px 18px;
+      padding: 12px 12px 12px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       background: var(--bg-surface);
+      min-width: 0;
+      overflow-x: hidden;
     }
 
     .chat-title {
-      font-size: 0.95rem;
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 0.9375rem;
       font-weight: 600;
+      line-height: 1.3;
       color: var(--text-primary);
       margin: 0;
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     .chat-close {
@@ -1662,6 +1722,7 @@
       height: 44px;
       min-width: 44px;
       min-height: 44px;
+      flex-shrink: 0;
       border: 0;
       background: transparent;
       color: var(--text-secondary);
@@ -1682,10 +1743,12 @@
     .chat-body {
       flex: 1 1 auto;
       overflow-y: auto;
+      overflow-x: hidden;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-width: 0;
     }
 
     .chat-msg {
@@ -1694,6 +1757,8 @@
       border-radius: 12px;
       font-size: 0.9rem;
       line-height: 1.52;
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     .chat-msg-bot {
@@ -1715,9 +1780,12 @@
       flex-direction: column;
       gap: 7px;
       margin-top: 2px;
+      min-width: 0;
     }
 
     .chat-chip {
+      width: 100%;
+      max-width: 100%;
       text-align: left;
       border: 1px solid var(--border);
       background: var(--bg-surface);
@@ -1729,6 +1797,8 @@
       min-height: 44px;
       border-radius: 10px;
       cursor: pointer;
+      word-break: break-word;
+      overflow-wrap: anywhere;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
@@ -1744,10 +1814,14 @@
       align-items: center;
       gap: 8px;
       background: var(--bg-surface);
+      min-width: 0;
+      overflow-x: hidden;
     }
 
     .chat-input {
       flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
       min-height: 44px;
       padding: 10px 14px;
       border-radius: 999px;
@@ -1790,6 +1864,8 @@
       font-size: 0.78rem;
       line-height: 1.45;
       color: var(--text-muted);
+      overflow-x: hidden;
+      word-break: break-word;
     }
 
     .chat-ext-link {
@@ -1848,36 +1924,37 @@
         <p class="lead">
           Десятилетиями рынок вокруг квартиры был поделён просто: застройщик продавал квадратные метры и исчезал в день сделки, а ритейл и маркетплейсы продавали разрозненные вещи. Сегодня эта схема упирается в потолок. Пока производители и сервисные компании теряют маржу на комиссиях и рекламе, крупнейшие экосистемы — от Amazon и Nextdoor до Сбера, Яндекса, X5 и «Самолет Плюс» — уже выстраивают цифровой шлагбаум между жителем и его районом. За 7 минут разберёмся на цифрах, что происходит на самом деле и какие позиции останутся прибыльными в ближайшие 3–5 лет — подробные кейсы кварталов и идеи мыслителей открываются по клику.
         </p>
+      </div>
 
-        <details class="basis-box">
-          <summary>
-            <span>На чём основан разбор</span>
-            <span class="basis-meta">4 опоры исследования <span class="basis-arrow" aria-hidden="true">↓</span></span>
-          </summary>
-          <div class="basis-content">
-            <p class="basis-intro">
-              В основе материала — открытые отчёты регуляторов, академические исследования больших данных, финансовая отчётность публичных компаний и практика действующих городских проектов.
-            </p>
-            <div class="basis-grid">
-              <div class="basis-item">
-                <div class="basis-item-title">1. Макроэкономика и рынок жилья</div>
-                <div class="basis-item-text">Данные Банка России по проектному финансированию и эскроу, статистика ДОМ.РФ по комплексному развитию территорий (КРТ) и аренде, опросы ВЦИОМ, Росстат, исследования Harvard JCHS и Министерства энергетики США.</div>
-              </div>
-              <div class="basis-item">
-                <div class="basis-item-title">2. Экосистемы и сервисы у дома</div>
-                <div class="basis-item-text">Публичные отчёты и кейсы мировых и российских игроков: Nextdoor, Kakao, Karrot, Amazon (Ring, Sidewalk, Key), «Самолет Плюс», «СберСити», «Яндекс Лавка», X5 Group («Много Лосося», 5Post, «Х5 Клуб»), Ozon и «Авито Услуги».</div>
-              </div>
-              <div class="basis-item">
-                <div class="basis-item-title">3. Экономика социальных связей</div>
-                <div class="basis-item-text">Крупномасштабные эмпирические исследования LinkedIn/MIT (<em>Science</em>, 2022) и Гарвардского университета (<em>Nature</em>, 2022), а также отраслевые обзоры потребительского доверия (Freeman, IKEA Life at Home).</div>
-              </div>
-              <div class="basis-item">
-                <div class="basis-item-title">4. Эксплуатация кварталов и технологии</div>
-                <div class="basis-item-text">Действующие проекты управления районами — Kashiwa-no-ha (Япония), Punggol Digital District (Сингапур), 76 районных ассоциаций Нью-Йорка (NYC BIDs) — и новые стандарты совместимости устройств и ИИ-агентов (Matter, MCP, 289-ФЗ).</div>
-              </div>
+      <div class="wide">
+        <div class="basis-open" aria-labelledby="basis-open-title">
+          <div class="basis-open-head">
+            <h2 class="basis-open-title" id="basis-open-title">Что переработано для этого разбора (выжимка вместо десятков отчётов)</h2>
+            <p class="basis-intro">Вам не нужно читать десятки книг, научных статей и отраслевых обзоров — здесь собрана практическая выжимка из четырёх пластов открытых данных.</p>
+          </div>
+          <div class="basis-grid">
+            <div class="basis-item">
+              <div class="basis-item-num">Пласт 01</div>
+              <div class="basis-item-title">Урбанистика и 15-минутный город</div>
+              <div class="basis-item-text">Карлос Морено, сингапурский Punggol Digital District (ODP), японский Kashiwa-no-ha Smart City, российский «СберСити».</div>
+            </div>
+            <div class="basis-item">
+              <div class="basis-item-num">Пласт 02</div>
+              <div class="basis-item-title">Экосистемы у дома (мир и РФ)</div>
+              <div class="basis-item-text">Nextdoor, Kakao и Karrot, Amazon (Ring, Key) — и в России: «Яндекс» (Лавка, Go, Ровер), X5 Group («Пятёрочка», «Много Лосося», 5Post, «Х5 Клуб»), «Самолет Плюс» / Rerooms, «Авито Услуги».</div>
+            </div>
+            <div class="basis-item">
+              <div class="basis-item-num">Пласт 03</div>
+              <div class="basis-item-title">Социальный капитал и слабые связи</div>
+              <div class="basis-item-text">Марк Грановеттер и масштабные эксперименты на больших данных в <em>Science</em> (LinkedIn, 20 млн человек) и <em>Nature</em> (Гарвард, Радж Четти, 72 млн человек).</div>
+            </div>
+            <div class="basis-item">
+              <div class="basis-item-num">Пласт 04</div>
+              <div class="basis-item-title">Макроэкономика и финансирование среды</div>
+              <div class="basis-item-text">Обзоры Банка России, ДОМ.РФ, ВЦИОМ, Росстата, материалы ПМЭФ, Harvard JCHS, регламенты ЕС (ESPR / DPP) и отчётность NYC BIDs.</div>
             </div>
           </div>
-        </details>
+        </div>
       </div>
     </section>
 
@@ -3020,7 +3097,7 @@
         chatBackdrop.hidden = false;
         chatDialog.hidden = false;
         chatFab.hidden = true;
-        if (window.innerWidth <= 520) {
+        if (window.innerWidth < 640) {
           savedBodyOverflow = document.body.style.overflow;
           document.body.style.overflow = 'hidden';
         }
